@@ -125,7 +125,7 @@ body:has(.pj-theme[aria-pressed="true"]),html:has(.pj-theme[aria-pressed="true"]
   <h1 id="title">貳輪嶼專案管理儀表板</h1>
   <div class="pj-tabs" role="group" aria-label="儀表板區塊"><button type="button" data-t="projects" aria-pressed="true">專案事項</button><button type="button" data-t="req" aria-pressed="false">系統需求</button><button type="button" data-t="feedback" aria-pressed="false">回饋追蹤</button></div>
   <div data-tabpanel="projects">
-  <nav class="pj-nav" aria-label="段落導覽"><a href="#h-dec">決策清單</a><a href="#h-stale">久未更新</a><a href="#h-owner">負責人</a><a href="#h-gantt">時程甘特圖</a><a href="#h-high">高優先</a></nav>
+  <nav class="pj-nav" aria-label="段落導覽"><a href="#h-dec">決策清單</a><a href="#h-high">高優先</a><a href="#h-stale">久未更新</a><a href="#h-gantt">時程甘特圖</a><a href="#h-owner">負責人</a></nav>
 
   <p class="pj-sub" id="lede" data-draw="lede" data-source="kpis">—</p>
   <div class="pj-banner" id="banner" data-draw="banner" data-source="proj_a">—</div>
@@ -137,7 +137,7 @@ body:has(.pj-theme[aria-pressed="true"]),html:has(.pj-theme[aria-pressed="true"]
     <div class="pj-card"><div class="pj-l">高優先未完成</div><span class="pj-v dash-skeleton" data-draw="k_high" data-source="kpis" data-field="high_open" data-row="0">—</span><div class="pj-d">優先級 High 且未完成</div></div>
     <div class="pj-card"><div class="pj-l">暫緩</div><span class="pj-v dash-skeleton" data-draw="k_req" data-source="kpis" data-field="pending" data-row="0">—</span><div class="pj-d">狀態 Pending</div></div>
     <div class="pj-card"><div class="pj-l">需要決策</div><span class="pj-v dash-skeleton" data-draw="k_dec" data-source="kpis" data-field="decisions" data-row="0">—</span><div class="pj-d">已標記「需決策」且未完成</div></div>
-    <div class="pj-card"><div class="pj-l">超過 30 天沒更新</div><span class="pj-v dash-skeleton" data-draw="k_stale" data-source="kpis" data-field="stale" data-row="0">—</span><div class="pj-d" data-draw="k_stale_d" data-source="kpis" data-field="noupdate" data-row="0">—</div></div>
+    <div class="pj-card"><div class="pj-l">超過 15 天沒更新</div><span class="pj-v dash-skeleton" data-draw="k_stale" data-source="kpis" data-field="stale" data-row="0">—</span><div class="pj-d" data-draw="k_stale_d" data-source="kpis" data-field="noupdate" data-row="0">—</div></div>
     <div class="pj-card"><div class="pj-l">尚未排程</div><span class="pj-v dash-skeleton" data-draw="k_uns" data-source="kpis" data-field="unscheduled" data-row="0">—</span><div class="pj-d">未完成專案尚未填到期日</div></div>
   </div>
 
@@ -151,13 +151,31 @@ body:has(.pj-theme[aria-pressed="true"]),html:has(.pj-theme[aria-pressed="true"]
     <div class="pj-err" data-draw="dec_empty"></div>
   </div>
 
-  <h2 id="h-stale">超過 30 天沒更新</h2>
+  <h2 id="h-high">優先級高的項目</h2>
+  <p class="pj-note">優先級（Priority）是 High、且尚未完成的專案。</p>
+  <div class="pj-panel pj-twrap">
+    <table data-source="highopen" data-row-key="name">
+      <thead><tr><th data-field="name">專案</th><th data-field="owner">負責人</th><th data-field="category">分類</th><th data-field="status">狀態</th><th data-field="progress">最新進度</th><th data-field="updated">最後更新日</th></tr></thead>
+      <tbody data-draw="high"></tbody>
+    </table>
+  </div>
+
+  <h2 id="h-stale">超過 15 天沒更新</h2>
   <div class="pj-panel pj-twrap">
     <table data-source="stale" data-row-key="name">
       <thead><tr><th data-field="name">項目</th><th data-field="owner">負責人</th><th data-field="status">狀態</th><th data-field="progress">最新進度</th><th data-field="days">距今（天）</th></tr></thead>
       <tbody data-draw="stl"></tbody>
     </table>
     <div class="pj-err" data-draw="stl_empty"></div>
+  </div>
+
+  <h2 id="h-gantt">時程甘特圖</h2>
+  <p class="pj-note">有開始日的專案才會出現。未完成的從開始日畫到到期日，沒填到期日就畫到今天，看已經進行多久；已完成的畫到完成日，沒填則只標示起點。預設只看未完成。</p>
+  <div class="pj-panel">
+    <div class="pj-legend"><span><i style="background:var(--color-ok)"></i>已完成</span><span><i data-draw="lg_on2" style="background:var(--color-fg-muted)"></i>進行中</span><span><i style="background:var(--color-warn)"></i>暫緩</span><span><i data-draw="lg_open" style="background:var(--color-fg-muted)"></i>新提出</span><span><i style="background:var(--color-bad);width:2px;height:10px"></i>今天</span></div>
+    <div class="pj-seg" role="group" aria-label="甘特圖顯示範圍"><button type="button" class="pj-b" data-gv="open" aria-pressed="true">未完成</button><button type="button" class="pj-b" data-gv="all" aria-pressed="false">全部</button><select class="dash-select" data-draw="gcat" aria-label="依分類篩選甘特圖" data-source="gantt"></select></div>
+    <div class="pj-axis" data-draw="axis" data-source="gantt"></div>
+    <div class="pj-gantt" data-draw="gantt" data-source="gantt">—</div>
   </div>
 
   <h2 id="h-owner">各負責人的專案進度</h2>
@@ -169,23 +187,6 @@ body:has(.pj-theme[aria-pressed="true"]),html:has(.pj-theme[aria-pressed="true"]
 
   <h2 id="h-cat">各分類的專案數</h2>
   <div class="pj-panel"><div class="pj-bars" data-draw="cats" data-source="categories">—</div></div>
-
-  <h2 id="h-gantt">時程甘特圖</h2>
-  <p class="pj-note">有開始日的專案才會出現。未完成的從開始日畫到到期日，沒填到期日就畫到今天，看已經進行多久；已完成的畫到完成日，沒填則只標示起點。預設只看未完成。</p>
-  <div class="pj-panel">
-    <div class="pj-legend"><span><i style="background:var(--color-ok)"></i>已完成</span><span><i data-draw="lg_on2" style="background:var(--color-fg-muted)"></i>進行中</span><span><i style="background:var(--color-warn)"></i>暫緩</span><span><i data-draw="lg_open" style="background:var(--color-fg-muted)"></i>新提出</span><span><i style="background:var(--color-bad);width:2px;height:10px"></i>今天</span></div>
-    <div class="pj-seg" role="group" aria-label="甘特圖顯示範圍"><button type="button" class="pj-b" data-gv="open" aria-pressed="true">未完成</button><button type="button" class="pj-b" data-gv="all" aria-pressed="false">全部</button><select class="dash-select" data-draw="gcat" aria-label="依分類篩選甘特圖" data-source="gantt"></select></div>
-    <div class="pj-axis" data-draw="axis" data-source="gantt"></div>
-    <div class="pj-gantt" data-draw="gantt" data-source="gantt">—</div>
-  </div>
-
-  <h2 id="h-high">高優先、尚未完成的專案</h2>
-  <div class="pj-panel pj-twrap">
-    <table data-source="highopen" data-row-key="name">
-      <thead><tr><th data-field="name">專案</th><th data-field="owner">負責人</th><th data-field="category">分類</th><th data-field="status">狀態</th><th data-field="progress">最新進度</th><th data-field="updated">最後更新日</th></tr></thead>
-      <tbody data-draw="high"></tbody>
-    </table>
-  </div>
 
   </div>
   <div data-tabpanel="req" hidden>
@@ -247,7 +248,7 @@ body:has(.pj-theme[aria-pressed="true"]),html:has(.pj-theme[aria-pressed="true"]
       <li>要讓專案出現在甘特圖：Project & Task 的 A 欄「開始日」與 J 欄之後的「到期日」「完成日」會用來畫甘特圖（欄名要一模一樣，日期格式 2026-12-31；完成日請填實際完成的那天）。「需決策」欄打勾（或填 Y）會列入「需要決策」區塊，請同時寫「卡關原因」。</li>
       <li>系統需求讀「系統需求清單」A–H 欄（Risk or Priority、Status、Category、開案日、PIC、需求簡述、需求詳述、Update；I 欄 Remark 不會被讀取），以及 J 欄起的最後更新日、預計上線日、完成日、需決策、卡關原因（欄名要一模一樣）。需求簡述沒填時，會用需求詳述的第一行當名稱。</li>
       <li>回饋讀「回饋追蹤」分頁的編號、來源、時間戳記、回饋門市、回饋分類、回饋項目、回饋詳述、HQ 回覆、狀態（Open／Pending／On going／Closed）、負責人、期限、最後更新日；回饋人員、附件、備註不會被讀取。</li>
-      <li>狀態用 Open／Pending／On going／Completed；超過 30 天沒更新的未完成項目會自動列出。</li>
+      <li>狀態用 Open／Pending／On going／Completed；超過 15 天沒更新的未完成項目會自動列出。</li>
     </ul>
   </details>
   <footer>貳輪嶼營運管理部 · Agile for trust</footer>
@@ -340,7 +341,7 @@ dash.calc('kpis',{inputs:['feed'],title:'專案與需求總覽指標',descriptio
    unscheduled:P.filter(r=>r['狀態']!=='Completed'&&!r['到期日']).length,
    req_total:R.length,req_open:openR.length,oldest_days:oldest||0,rows:rows.length,
    decisions:rows.filter(r=>r['需決策']&&r['狀態']!=='Completed').length,
-   stale:rows.filter(r=>{const u=parse(r['最後更新日']);return r['狀態']!=='Completed'&&u&&Math.floor((today-u)/864e5)>30;}).length,
+   stale:rows.filter(r=>{const u=parse(r['最後更新日']);return r['狀態']!=='Completed'&&u&&Math.floor((today-u)/864e5)>15;}).length,
    noupdate:rows.filter(r=>r['狀態']!=='Completed'&&!parse(r['最後更新日'])).length}];
  }});
 
@@ -383,11 +384,11 @@ dash.calc('decisions',{inputs:['feed'],title:'需要決策的事項',description
    .sort((a,b)=>b.days-a.days);
  }});
 
-dash.calc('stale',{inputs:['feed'],title:'超過 30 天沒更新的項目',description:'最後更新日距今超過 30 天且未完成的項目，依天數由多到少。',
+dash.calc('stale',{inputs:['feed'],title:'超過 15 天沒更新的項目',description:'最後更新日距今超過 15 天且未完成的項目，依天數由多到少。',
  fn:(feed)=>{
   const parse=d3.utcParse('%Y-%m-%d'),today=new Date();
   return ((feed||[])).filter(r=>r['狀態']!=='Completed').map(r=>{const u=parse(r['最後更新日']);return u?{name:r['名稱'],owner:r['負責人'],status:r['狀態'],progress:r['最新進度']||'',days:Math.floor((today-u)/864e5)}:null;})
-   .filter(x=>x&&x.days>30).sort((a,b)=>b.days-a.days);
+   .filter(x=>x&&x.days>15).sort((a,b)=>b.days-a.days);
  }});
 
 dash.loader('proj_a',{description:'Google Sheets 回傳二維陣列，第一列是欄名；這裡只把每列轉成以欄名為鍵的物件，不改任何值。',
@@ -630,7 +631,7 @@ function listTable(tb,id,cols){
 dash.draw('dec',(tb)=>{listTable(tb,'decisions',['name','owner','reason','progress','days']);});
 dash.draw('stl',(tb)=>{listTable(tb,'stale',['name','owner','status','progress','days']);});
 dash.draw('dec_empty',(el)=>{const g=dash.data('decisions');el.textContent=(g.status==='ok'&&g.data.length===0)?'目前沒有標記需要決策的項目。（在 Project & Task 的「需決策」欄打勾，並寫上卡關原因，就會列在這裡。）':'';});
-dash.draw('stl_empty',(el)=>{const g=dash.data('stale');el.textContent=(g.status==='ok'&&g.data.length===0)?'目前沒有超過 30 天沒更新的項目。':'';});
+dash.draw('stl_empty',(el)=>{const g=dash.data('stale');el.textContent=(g.status==='ok'&&g.data.length===0)?'目前沒有超過 15 天沒更新的項目。':'';});
 
 num('r_total','req_kpis','total');num('r_open','req_kpis','open');num('r_done','req_kpis','done');num('r_old','req_kpis','oldest');num('r_nou','req_kpis','noupdate');
 dash.draw('lg_on3',(el)=>{el.style.background='#0569e9';});
