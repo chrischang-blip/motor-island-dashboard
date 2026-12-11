@@ -107,6 +107,7 @@ html,body{background:#fff!important}
 .pj:has(.pj-theme[aria-pressed="true"]) .pj-tabs button[aria-pressed="true"]{background:var(--ci-lime);color:#000;border-color:var(--ci-lime)}
 [hidden]{display:none!important}
 .pj td.pj-nw{white-space:nowrap}
+.pj td.pj-prog{white-space:pre-line;min-width:220px;line-height:1.5}
 .pj-right{display:flex;align-items:center;gap:10px;margin-left:auto}
 .pj-theme{font:inherit;font-size:12px;font-weight:700;cursor:pointer;color:#000;background:var(--ci-lime);border:0;border-radius:999px;padding:6px 14px;min-width:84px}
 .pj-theme:focus-visible{outline:2px solid #fff;outline-offset:2px}
@@ -323,6 +324,8 @@ const REFRESH_MS=5*60*1000; /* 每 5 分鐘自動重新讀取一次 */
 })();
 </script>
 <script>
+const CLEAN=(s)=>String(s||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+const LATEST=(s)=>{const L=CLEAN(s);let k=-1;L.forEach((x,i)=>{if(/^\d{1,2}\/\d{1,2}/.test(x))k=i;});return (k>=0?L.slice(k):L).join('\n');};
 const STATUS_ZH={'On going':'進行中','Pending':'暫緩','Open':'新提出','Completed':'已完成'};
 const COLORS={'Completed':'var(--color-ok)','Pending':'var(--color-warn)','Open':'#d0d0d0'};
 const colOf=(s)=> s==='On going'?'#0569e9':COLORS[s];
@@ -421,7 +424,7 @@ dash.calc('feed',{inputs:['proj_a','proj_b'],title:'專案清單（整併）',de
   const iso=(s)=>{const m=String(s||'').trim().match(/^(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})/);return m?m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0'):'';};
   const out=[];
   (pa||[]).forEach((a,i)=>{const b=(pb&&pb[i])||{};const name=(a['Task']||'').trim();if(!name)return;
-    out.push({'類型':'專案','名稱':name.split('\n')[0],'分類':a['Category']||'待分類','負責人':a['PIC']||'未指定','優先級':a['Priority']||'','狀態':a['Status']||'','提出日':'','開始日':iso(a['開始日'])||iso(b['開始日']),'到期日':iso(b['到期日']),'完成日':iso(b['完成日']),'最新進度':((b['最新進度彙整']||'').trim().split(/\r?\n/)[0]||'').slice(0,90),'最後更新日':iso(b['Last Update Date']),'需決策':['TRUE','Y','YES','V','是','✓','✔'].includes(String(b['需決策']||'').trim().toUpperCase())?'Y':'','卡關原因':(b['卡關原因']||'').trim()});});
+    out.push({'類型':'專案','名稱':name.split('\n')[0],'分類':a['Category']||'待分類','負責人':a['PIC']||'未指定','優先級':a['Priority']||'','狀態':a['Status']||'','提出日':'','開始日':iso(a['開始日'])||iso(b['開始日']),'到期日':iso(b['到期日']),'完成日':iso(b['完成日']),'最新進度':CLEAN(b['最新進度彙整']).join('\n'),'最後更新日':iso(b['Last Update Date']),'需決策':['TRUE','Y','YES','V','是','✓','✔'].includes(String(b['需決策']||'').trim().toUpperCase())?'Y':'','卡關原因':(b['卡關原因']||'').trim()});});
   return out;
  }});
 
@@ -458,7 +461,7 @@ dash.calc('reqfeed',{inputs:['req','req_b'],title:'系統需求（整併清單�
     const l=t.split('\n')[0];
     out.push({name:l.length>44?l.slice(0,44)+'…':l,category:a['Category']||'未分類',owner:a['PIC']||'未指定',priority:a['Risk or Priority']||'',status:a['Status']||'',raised:iso(a['開案日']),updated:iso(b['最後更新日']),due:iso(b['預計上線日']),done:iso(b['完成日']),
       decision:['TRUE','Y','YES','V','是','✓','✔'].includes(String(b['需決策']||'').trim().toUpperCase())?'Y':'',
-      progress:((a['Update']||'').trim().split(/\r?\n/).filter(x=>x.trim()).slice(-1)[0]||'').slice(0,90)});});
+      progress:LATEST(a['Update'])});});
   return out;
  }});
 
@@ -492,11 +495,11 @@ dash.calc('fbfeed',{inputs:['fb'],title:'回饋清單（整併）',description:'
     const detail=(r['回饋詳述']||'').trim(),item=(r['回饋項目']||'').trim();
     if(!detail&&!item&&!(r['編號']||'').trim())return;
     const first=(detail||item).split(/\r?\n/).filter(x=>x.trim())[0]||'';
-    const rep=((r['HQ 回覆']||'').trim().split(/\r?\n/).filter(x=>x.trim()).slice(-1)[0]||'');
+    const rep=LATEST(r['HQ 回覆']);
     let st=(r['狀態']||'').trim();st=st==='Closed'?'Completed':(['Open','Pending','On going'].includes(st)?st:'Open');
     const raised=FB_ISO(r['時間戳記']);const d=parse(raised);
     out.push({id:(r['編號']||'').trim(),name:first.length>44?first.slice(0,44)+'…':first,source:(r['來源']||'').trim()||'未分類',store:(r['回饋門市']||'').trim()||'未填',kind:(r['回饋分類']||'').trim()||'未分類',owner:(r['負責人']||'').trim()||'未指定',status:st,raised,updated:FB_ISO(r['最後更新日']),
-      reply:rep.length>80?rep.slice(0,80)+'…':rep,days:d?Math.max(0,Math.floor((today-d)/864e5)):-1});
+      reply:rep,days:d?Math.max(0,Math.floor((today-d)/864e5)):-1});
   });
   return out;
  }});
@@ -623,7 +626,7 @@ function listTable(tb,id,cols){
   g.data.forEach(d=>{const tr=document.createElement('tr');tr.dataset.key=encodeURIComponent(d.name);
     cols.forEach(c=>{const td=document.createElement('td');let v=d[c];
       if(c==='status'){const p=document.createElement('span');p.className='pj-pill';p.textContent=STATUS_ZH[v]||v;p.style.borderColor=colOf(v);td.appendChild(p);}
-      else{td.textContent=(c==='days'&&v<0)?'—':(v===''||v==null?'（未填）':v);}
+      else{td.textContent=(c==='days'&&v<0)?'—':(v===''||v==null?'（未填）':v);if(c==='progress'||c==='reply')td.className='pj-prog';}
       tr.appendChild(td);});
     tb.appendChild(tr);});
   return g.data.length;
@@ -646,7 +649,7 @@ dash.draw('high',(tb)=>{
     const tr=document.createElement('tr');tr.dataset.key=encodeURIComponent(d.name);
     [d.name,d.owner,d.category].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td);});
     const td=document.createElement('td');const p=document.createElement('span');p.className='pj-pill';p.textContent=STATUS_ZH[d.status]||d.status;p.style.borderColor=colOf(d.status);td.appendChild(p);tr.appendChild(td);
-    [d.progress||'（未填）',d.updated||'（未填）'].forEach((v,i)=>{const c=document.createElement('td');c.textContent=v;if(i===1)c.className='pj-nw';tr.appendChild(c);});
+    [d.progress||'（未填）',d.updated||'（未填）'].forEach((v,i)=>{const c=document.createElement('td');c.textContent=v;c.className=i===1?'pj-nw':'pj-prog';tr.appendChild(c);});
     tb.appendChild(tr);
   });
 });
