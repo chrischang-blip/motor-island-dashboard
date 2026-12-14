@@ -194,7 +194,7 @@ body:has(.pj-theme[aria-pressed="true"]),html:has(.pj-theme[aria-pressed="true"]
 
   </div>
   <div data-tabpanel="req" hidden>
-  <nav class="pj-nav" aria-label="段落導覽"><a href="#h-req">指標</a><a href="#h-reqopen">未結案需求</a><a href="#h-reqcat">分類</a><a href="#h-reqgantt">時程甘特圖</a></nav>
+  <nav class="pj-nav" aria-label="段落導覽"><a href="#h-req">指標</a><a href="#h-dec_r">決策清單</a><a href="#h-reqopen">未結案需求</a><a href="#h-reqcat">分類</a><a href="#h-reqgantt">時程甘特圖</a></nav>
   <h2 id="h-req">系統需求追蹤</h2>
   <p class="pj-note">來自「系統需求清單」分頁；等待天數從提出日算到今天。</p>
   <div class="pj-kpis" id="req-kpis" data-source="req_kpis">
@@ -203,6 +203,15 @@ body:has(.pj-theme[aria-pressed="true"]),html:has(.pj-theme[aria-pressed="true"]
     <div class="pj-card"><div class="pj-l">已完成</div><span class="pj-v dash-skeleton" data-draw="r_done" data-source="req_kpis" data-field="done" data-row="0">—</span><div class="pj-d">已上線或結案</div></div>
     <div class="pj-card"><div class="pj-l">最久已等待</div><span class="pj-v dash-skeleton" data-draw="r_old" data-source="req_kpis" data-field="oldest" data-row="0">—</span><div class="pj-d">天（未結案中）</div></div>
     <div class="pj-card"><div class="pj-l">未填最後更新日</div><span class="pj-v dash-skeleton" data-draw="r_nou" data-source="req_kpis" data-field="noupdate" data-row="0">—</span><div class="pj-d">未結案需求</div></div>
+  </div>
+  <h2 id="h-dec_r">需要決策的事項</h2>
+  <p class="pj-note">在「系統需求清單」的「需決策」欄打勾（並寫上卡關原因）的未結案需求會列在這裡，天數是距最後更新日（沒有就用開案日）。</p>
+  <div class="pj-panel pj-twrap">
+    <table data-source="req_dec" data-row-key="name">
+      <thead><tr><th data-field="name">項目</th><th data-field="owner">負責人</th><th data-field="reason">卡關原因</th><th data-field="progress">最新進度</th><th data-field="days">已等待（天）</th></tr></thead>
+      <tbody data-draw="dec_r"></tbody>
+    </table>
+    <div class="pj-err" data-draw="dec_empty_r"></div>
   </div>
   <h2 id="h-reqopen">未結案的系統需求</h2>
   <div class="pj-panel pj-twrap">
@@ -229,7 +238,7 @@ body:has(.pj-theme[aria-pressed="true"]),html:has(.pj-theme[aria-pressed="true"]
 
   </div>
   <div data-tabpanel="feedback" hidden>
-  <nav class="pj-nav" aria-label="段落導覽"><a href="#h-fb">指標</a><a href="#h-fbopen">未結案回饋</a><a href="#h-fbgantt">時程甘特圖</a><a href="#h-fbsrc">來源與分類</a></nav>
+  <nav class="pj-nav" aria-label="段落導覽"><a href="#h-fb">指標</a><a href="#h-dec_f">決策清單</a><a href="#h-fbopen">未結案回饋</a><a href="#h-fbgantt">時程甘特圖</a><a href="#h-fbsrc">來源與分類</a></nav>
   <h2 id="h-fb">回饋追蹤</h2>
   <p class="pj-note">來自「回饋追蹤」分頁（門市與使用者提出的回饋）；已等待天數從回饋時間算到今天。回饋人員姓名、附件與備註欄不會顯示。</p>
   <div class="pj-kpis" id="fb-kpis" data-source="fb_kpis">
@@ -239,6 +248,15 @@ body:has(.pj-theme[aria-pressed="true"]),html:has(.pj-theme[aria-pressed="true"]
     <div class="pj-card"><div class="pj-l">超過 30 天未結</div><span class="pj-v dash-skeleton" data-draw="f_over" data-source="fb_kpis" data-field="over30" data-row="0">—</span><div class="pj-d">未結案且已等待超過 30 天</div></div>
     <div class="pj-card"><div class="pj-l">尚無 HQ 回覆</div><span class="pj-v dash-skeleton" data-draw="f_nore" data-source="fb_kpis" data-field="noreply" data-row="0">—</span><div class="pj-d">未結案且 HQ 回覆是空的</div></div>
     <div class="pj-card"><div class="pj-l">最久已等待</div><span class="pj-v dash-skeleton" data-draw="f_old" data-source="fb_kpis" data-field="oldest" data-row="0">—</span><div class="pj-d">天（未結案中）</div></div>
+  </div>
+  <h2 id="h-dec_f">需要決策的事項</h2>
+  <p class="pj-note">在「回饋追蹤」的「需決策」欄打勾（並寫上卡關原因）的未結案回饋會列在這裡，天數是距最後更新日（沒有就用回饋時間）。</p>
+  <div class="pj-panel pj-twrap">
+    <table data-source="fb_dec" data-row-key="name">
+      <thead><tr><th data-field="name">項目</th><th data-field="owner">負責人</th><th data-field="reason">卡關原因</th><th data-field="progress">最新進度</th><th data-field="days">已等待（天）</th></tr></thead>
+      <tbody data-draw="dec_f"></tbody>
+    </table>
+    <div class="pj-err" data-draw="dec_empty_f"></div>
   </div>
   <h2 id="h-fbopen">未結案的回饋</h2>
   <div class="pj-panel pj-twrap">
@@ -557,7 +575,7 @@ dash.calc('reqfeed',{inputs:['req','req_b'],title:'系統需求（整併清單�
     const l=t.split('\n')[0];
     out.push({name:l.length>44?l.slice(0,44)+'…':l,category:a['Category']||'未分類',owner:a['PIC']||'未指定',priority:a['Risk or Priority']||'',status:a['Status']||'',raised:iso(a['開案日']),updated:iso(b['最後更新日']),due:iso(b['預計上線日']),done:iso(b['完成日']),
       decision:['TRUE','Y','YES','V','是','✓','✔'].includes(String(b['需決策']||'').trim().toUpperCase())?'Y':'',
-      progress:LATEST(a['Update'])});});
+      reason:(b['卡關原因']||'').trim(),progress:LATEST(a['Update'])});});
   return out;
  }});
 
@@ -595,6 +613,7 @@ dash.calc('fbfeed',{inputs:['fb'],title:'回饋清單（整併）',description:'
     let st=(r['狀態']||'').trim();st=st==='Closed'?'Completed':(['Open','Pending','On going'].includes(st)?st:'Open');
     const raised=FB_ISO(r['時間戳記']);const d=parse(raised);
     out.push({id:(r['編號']||'').trim(),name:first.length>44?first.slice(0,44)+'…':first,source:(r['來源']||'').trim()||'未分類',store:(r['回饋門市']||'').trim()||'未填',kind:(r['回饋分類']||'').trim()||'未分類',owner:(r['負責人']||'').trim()||'未指定',status:st,raised,updated:FB_ISO(r['最後更新日']),
+      decision:['TRUE','Y','YES','V','是','✓','✔'].includes(String(r['需決策']||'').trim().toUpperCase())?'Y':'',reason:(r['卡關原因']||'').trim(),
       reply:rep,days:d?Math.max(0,Math.floor((today-d)/864e5)):-1});
   });
   return out;
@@ -642,6 +661,21 @@ dash.calc('dms_gantt',{inputs:['dmsfeed'],title:'DMS 工單時程',description:'
     const e=done?parse(r.updated):null;const end=done?(e&&e>=s?e:s):today;
     return {name:(r.id?r.id+' ':'')+r.name,owner:r.store,status:r.status,category:r.kind,start:fmt(s),end:fmt(end),days:Math.max(0,Math.floor((end-s)/864e5))};
   }).filter(Boolean).sort((a,b)=>a.start<b.start?-1:a.start>b.start?1:0);
+ }});
+
+dash.calc('req_dec',{inputs:['reqfeed'],title:'需要決策的系統需求',description:'「需決策」欄有填且未完成的需求，依停留天數排序（天數距最後更新日，沒有就用開案日）。',
+ fn:(rows)=>{
+  const parse=d3.utcParse('%Y-%m-%d'),today=new Date();
+  return (rows||[]).filter(r=>r.decision==='Y'&&r.status!=='Completed')
+   .map(r=>{const s=parse(r.updated)||parse(r.raised);return {name:r.name,owner:r.owner,reason:r.reason,progress:r.progress,days:s?Math.floor((today-s)/864e5):-1};})
+   .sort((a,b)=>b.days-a.days);
+ }});
+dash.calc('fb_dec',{inputs:['fbfeed'],title:'需要決策的回饋',description:'「需決策」欄打勾且未結案的回饋，依停留天數排序（天數距最後更新日，沒有就用回饋時間）。',
+ fn:(rows)=>{
+  const parse=d3.utcParse('%Y-%m-%d'),today=new Date();
+  return (rows||[]).filter(r=>r.decision==='Y'&&r.status!=='Completed')
+   .map(r=>{const s=parse(r.updated)||parse(r.raised);return {name:r.name,owner:r.owner,reason:r.reason,progress:r.reply,days:s?Math.floor((today-s)/864e5):-1};})
+   .sort((a,b)=>b.days-a.days);
  }});
 
 /* tooltip helper: element lives inside the drawing's own box */
@@ -814,6 +848,11 @@ dash.draw('dmst_empty',(el)=>{const g=dash.data('dms_open');el.textContent=(g.st
 dash.draw('dmskind',(el)=>stackedBars(el,'dms_kind','kind'));
 dash.draw('dmsstore',(el)=>stackedBars(el,'dms_store','store'));
 for(const k of ['_d']){dash.draw('lg_on2'+k,(el)=>{el.style.background='#0569e9';});dash.draw('lg_open'+k,(el)=>{el.style.background=COLORS.Open;});}
+
+dash.draw('dec_r',(tb)=>{listTable(tb,'req_dec',['name','owner','reason','progress','days']);});
+dash.draw('dec_empty_r',(el)=>{const g=dash.data('req_dec');el.textContent=(g.status==='ok'&&g.data.length===0)?'目前沒有標記需要決策的需求。（在「系統需求清單」的「需決策」欄填 Y，並寫上卡關原因，就會列在這裡。）':'';});
+dash.draw('dec_f',(tb)=>{listTable(tb,'fb_dec',['name','owner','reason','progress','days']);});
+dash.draw('dec_empty_f',(el)=>{const g=dash.data('fb_dec');el.textContent=(g.status==='ok'&&g.data.length===0)?'目前沒有標記需要決策的回饋。（在「回饋追蹤」的「需決策」欄打勾，並寫上卡關原因，就會列在這裡。）':'';});
 /* 單位與三大區塊切換 */
 (function(){
   const names=['projects','req','feedback','dms','crm'];
