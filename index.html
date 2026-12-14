@@ -194,7 +194,7 @@ body:has(.pj-theme[aria-pressed="true"]),html:has(.pj-theme[aria-pressed="true"]
 
   </div>
   <div data-tabpanel="req" hidden>
-  <nav class="pj-nav" aria-label="段落導覽"><a href="#h-req">指標</a><a href="#h-reqopen">未結案需求</a><a href="#h-reqgantt">時程甘特圖</a></nav>
+  <nav class="pj-nav" aria-label="段落導覽"><a href="#h-req">指標</a><a href="#h-reqopen">未結案需求</a><a href="#h-reqcat">分類</a><a href="#h-reqgantt">時程甘特圖</a></nav>
   <h2 id="h-req">系統需求追蹤</h2>
   <p class="pj-note">來自「系統需求清單」分頁；等待天數從提出日算到今天。</p>
   <div class="pj-kpis" id="req-kpis" data-source="req_kpis">
@@ -212,7 +212,8 @@ body:has(.pj-theme[aria-pressed="true"]),html:has(.pj-theme[aria-pressed="true"]
     </table>
     <div class="pj-err" data-draw="reqt_empty"></div>
   </div>
-  <div class="pj-panel" style="margin-top:var(--cds-gap-sm)">
+  <h2 id="h-reqcat">各分類的需求狀態</h2>
+  <div class="pj-panel">
     <div class="pj-legend"><span><i style="background:var(--color-ok)"></i>已完成</span><span><i data-draw="lg_on3" style="background:var(--color-fg-muted)"></i>進行中</span><span><i style="background:var(--color-warn)"></i>暫緩</span><span><i data-draw="lg_open2" style="background:var(--color-fg-muted)"></i>新提出</span></div>
     <div class="pj-bars" data-draw="reqcats" data-source="req_cats">—</div>
   </div>
@@ -756,9 +757,9 @@ dash.draw('fbstore',(el)=>stackedBars(el,'fb_store','store'));
   }
   btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.t,true)));
   units.forEach(u=>u.addEventListener('click',()=>show(u.dataset.unit==='crm'?'crm':lastOps,true)));
-  window.addEventListener('hashchange',()=>show(location.hash.slice(1),false));
+  window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(names.includes(h))show(h,false);});
   let st='';try{st=sessionStorage.getItem('pj-tab')||'';}catch(e){}
-  show(location.hash.slice(1)||st,false);
+  const h0=location.hash.slice(1);show(names.includes(h0)?h0:st,false);
 })();
 </script>
 
