@@ -127,7 +127,7 @@ body:has(.pj-theme[aria-pressed="true"]),html:has(.pj-theme[aria-pressed="true"]
 <div class="pj">
   <header class="pj-hero"><div class="pj-brand"><div class="pj-mark">貳</div><div><div class="pj-bn">貳輪嶼</div><div class="pj-bs">MOTOR ISLAND</div></div></div><div class="pj-right"><div class="pj-units" role="group" aria-label="單位"><button type="button" class="pj-tag" data-unit="ops" aria-pressed="true">營運管理部</button><button type="button" class="pj-tag" data-unit="crm" aria-pressed="false">客戶關係部</button></div><button type="button" class="pj-theme" data-draw="themebtn" aria-pressed="false" aria-label="切換深色或淺色模式"></button></div></header>
   <h1 id="title">貳輪嶼專案管理儀表板</h1>
-  <div class="pj-tabs" role="group" aria-label="儀表板區塊"><button type="button" data-t="projects" aria-pressed="true">專案事項</button><button type="button" data-t="req" aria-pressed="false">系統需求</button><button type="button" data-t="feedback" aria-pressed="false">回饋追蹤</button></div>
+  <div class="pj-tabs" role="group" aria-label="儀表板區塊"><button type="button" data-t="projects" aria-pressed="true">專案事項</button><button type="button" data-t="req" aria-pressed="false">系統需求</button><button type="button" data-t="feedback" aria-pressed="false">回饋追蹤</button><button type="button" data-t="dms" aria-pressed="false">DMS 工單</button></div>
   <div data-tabpanel="projects">
   <nav class="pj-nav" aria-label="段落導覽"><a href="#h-dec">決策清單</a><a href="#h-high">高優先</a><a href="#h-stale">久未更新</a><a href="#h-gantt">時程甘特圖</a><a href="#h-owner">負責人</a></nav>
 
@@ -266,6 +266,39 @@ body:has(.pj-theme[aria-pressed="true"]),html:has(.pj-theme[aria-pressed="true"]
     <div class="pj-gantt" data-draw="gantt_f" data-source="fb_gantt">—</div>
   </div>
   </div>
+  <div data-tabpanel="dms" hidden>
+  <nav class="pj-nav" aria-label="段落導覽"><a href="#h-dms">指標</a><a href="#h-dmsopen">未結案工單</a><a href="#h-dmsgantt">時程甘特圖</a><a href="#h-dmskind">分類與門市</a></nav>
+  <h2 id="h-dms">DMS 系統問題處理工單</h2>
+  <p class="pj-note">來自「DMS 系統問題處理工單表單」，門市通報 DMS 系統的問題與處理結果；已等待天數從建立日算到今天。申請人姓名與客戶個資不會顯示，工單內容中的姓名、身分證、電話與發票號碼已遮蔽。</p>
+  <div class="pj-kpis" id="dms-kpis" data-source="dms_kpis">
+    <div class="pj-card"><div class="pj-l">工單總數</div><span class="pj-v dash-skeleton" data-draw="d_total" data-source="dms_kpis" data-field="total" data-row="0">—</span><div class="pj-d">累計通報</div></div>
+    <div class="pj-card"><div class="pj-l">未結案</div><span class="pj-v dash-skeleton" data-draw="d_open" data-source="dms_kpis" data-field="open" data-row="0">—</span><div class="pj-d">狀態不是已完成或已取消</div></div>
+    <div class="pj-card"><div class="pj-l">已結案</div><span class="pj-v dash-skeleton" data-draw="d_done" data-source="dms_kpis" data-field="done" data-row="0">—</span><div class="pj-d" data-draw="d_done_d" data-source="dms_kpis" data-field="done_rate" data-row="0">—</div></div>
+    <div class="pj-card"><div class="pj-l">超過 30 天未結</div><span class="pj-v dash-skeleton" data-draw="d_over" data-source="dms_kpis" data-field="over30" data-row="0">—</span><div class="pj-d">未結案且已等待超過 30 天</div></div>
+    <div class="pj-card"><div class="pj-l">尚無處理進度</div><span class="pj-v dash-skeleton" data-draw="d_nore" data-source="dms_kpis" data-field="noreply" data-row="0">—</span><div class="pj-d">未結案且處理進度是空的</div></div>
+    <div class="pj-card"><div class="pj-l">最久已等待</div><span class="pj-v dash-skeleton" data-draw="d_old" data-source="dms_kpis" data-field="oldest" data-row="0">—</span><div class="pj-d">天（未結案中）</div></div>
+  </div>
+  <h2 id="h-dmsopen">未結案的工單</h2>
+  <div class="pj-panel pj-twrap">
+    <table data-source="dms_open" data-row-key="name" style="min-width:760px">
+      <thead><tr><th data-field="id">工單編號</th><th data-field="name">問題摘要</th><th data-field="store">門市</th><th data-field="kind">問題類型</th><th data-field="status">狀態</th><th data-field="days">已等待（天）</th><th data-field="reply">處理進度</th></tr></thead>
+      <tbody data-draw="dmst"></tbody>
+    </table>
+    <div class="pj-err" data-draw="dmst_empty"></div>
+  </div>
+  <h2 id="h-dmskind">各問題類型的工單狀態</h2>
+  <div class="pj-panel"><div class="pj-bars" data-draw="dmskind" data-source="dms_kind">—</div></div>
+  <h2 id="h-dmsstore">各門市的工單狀態</h2>
+  <div class="pj-panel"><div class="pj-bars" data-draw="dmsstore" data-source="dms_store">—</div></div>
+  <h2 id="h-dmsgantt">時程甘特圖</h2>
+  <p class="pj-note">從工單建立日畫到完成日；未結案的畫到今天，看已經等待多久。分類用「問題類型」（操作錯誤／系統異常／其他；早期工單未填的歸為「未分類」）。預設只看未結案，可用分類下拉篩選。</p>
+  <div class="pj-panel">
+    <div class="pj-legend"><span><i style="background:var(--color-ok)"></i>已結案</span><span><i data-draw="lg_on2_d" style="background:var(--color-fg-muted)"></i>進行中</span><span><i style="background:var(--color-warn)"></i>暫緩</span><span><i data-draw="lg_open_d" style="background:var(--color-fg-muted)"></i>新提出</span><span><i style="background:var(--color-bad);width:2px;height:10px"></i>今天</span></div>
+    <div class="pj-seg" role="group" aria-label="甘特圖顯示範圍"><button type="button" class="pj-b" data-gg="dms" data-gv="open" aria-pressed="true">未結案</button><button type="button" class="pj-b" data-gg="dms" data-gv="all" aria-pressed="false">全部</button><select class="dash-select" data-draw="gcat_d" aria-label="依分類篩選甘特圖" data-source="dms_gantt"></select></div>
+    <div class="pj-axis" data-draw="axis_d" data-source="dms_gantt"></div>
+    <div class="pj-gantt" data-draw="gantt_d" data-source="dms_gantt">—</div>
+  </div>
+  </div>
   <div data-tabpanel="crm" hidden class="pj-crm">
   <h2 id="h-crm">客戶關係部：品質與客訴案件結案追蹤</h2>
   <p class="pj-note">這個單位的資料來源還在建立中，目前沒有案件資料，所以這裡先不顯示任何數字。</p>
@@ -305,12 +338,13 @@ const SHEET_ID='19bz7fK24ShJsZsCgWYOdvQ0ge7Xy3nyjIwrDotNwwP8';
 const SRC={
   projects:'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv&sheet=projects',
   requirements:'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv&sheet=requirements',
-  feedback:'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv&sheet=feedback'
+  feedback:'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv&sheet=feedback',
+  dms:'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv&sheet=dms'
 };
 const REFRESH_MS=5*60*1000; /* 每 5 分鐘自動重新讀取一次 */
 /* ======================================= */
 (function(){
- const DATA={};const STATE={proj_a:'loading',proj_b:'loading',req:'loading',req_b:'loading',fb:'loading'};
+ const DATA={};const STATE={proj_a:'loading',proj_b:'loading',req:'loading',req_b:'loading',fb:'loading',dms:'loading'};
  const calcs={},draws={};
  function parseCSV(t){const rows=[];let r=[],f='',q=false;t=t.replace(/^\uFEFF/,'');
   for(let i=0;i<t.length;i++){const c=t[i];
@@ -328,8 +362,9 @@ const REFRESH_MS=5*60*1000; /* 每 5 分鐘自動重新讀取一次 */
  function resetCalcs(){Object.values(calcs).forEach(c=>{delete c._v;delete c._e;});}
  function redrawAll(){Object.keys(draws).forEach(n=>dash.draw(n));}
  async function load(){
-  const res=await Promise.allSettled([pull(SRC.projects),pull(SRC.requirements),pull(SRC.feedback)]);
-  const [p,r,f]=res;
+  const res=await Promise.allSettled([pull(SRC.projects),pull(SRC.requirements),pull(SRC.feedback),pull(SRC.dms)]);
+  const [p,r,f,dm]=res;
+  if(dm.status==='fulfilled'){DATA.dms=dm.value;STATE.dms='ok';}else if(!DATA.dms){STATE.dms='error';}
   if(f.status==='fulfilled'){DATA.fb=f.value;STATE.fb='ok';}else if(!DATA.fb){STATE.fb='error';}
   if(p.status==='fulfilled'){DATA.proj_a=p.value;DATA.proj_b=p.value;STATE.proj_a=STATE.proj_b='ok';}
   else if(!DATA.proj_a){STATE.proj_a=STATE.proj_b='error';}
@@ -575,6 +610,40 @@ dash.calc('fb_store',{inputs:['fbfeed'],title:'各門市的回饋狀態',descrip
 dash.calc('fb_open',{inputs:['fbfeed'],title:'未結案的回饋',description:'狀態不是 Closed 的回饋，依已等待天數由多到少排序。',
  fn:(rows)=>(rows||[]).filter(r=>r.status!=='Completed').sort((a,b)=>b.days-a.days)});
 
+dash.calc('dmsfeed',{inputs:['dms'],title:'DMS 工單清單',description:'「DMS 系統問題處理工單」轉入的工單；Closed 視為已結案（含已取消）；日期統一成 YYYY-MM-DD；不含申請人。',
+ fn:(rows)=>{
+  const parse=d3.utcParse('%Y-%m-%d'),today=new Date();
+  const out=[];
+  (rows||[]).forEach(r=>{
+    const detail=(r['回饋詳述']||'').trim();const id=(r['編號']||'').trim();
+    if(!detail&&!id)return;
+    const first=detail.split(/\r?\n/).filter(x=>x.trim())[0]||'';
+    let st=(r['狀態']||'').trim();st=st==='Closed'?'Completed':(['Open','Pending','On going'].includes(st)?st:'Open');
+    const raised=FB_ISO(r['時間戳記']);const d=parse(raised);
+    out.push({id,name:first.length>56?first.slice(0,56)+'…':first,store:(r['回饋門市']||'').trim()||'未填',kind:(r['回饋項目']||'').trim()||'未分類',status:st,raised,updated:FB_ISO(r['最後更新日']),
+      reply:LATEST(r['HQ 回覆']),days:d?Math.max(0,Math.floor((today-d)/864e5)):-1});
+  });
+  return out;
+ }});
+dash.calc('dms_kpis',{inputs:['dmsfeed'],title:'DMS 工單指標',description:'工單總數、未結案、已結案、超過 30 天未結、尚無處理進度、最久等待天數。',
+ fn:(rows)=>{const R=rows||[],open=R.filter(r=>r.status!=='Completed');
+  return [{total:R.length,open:open.length,done:R.length-open.length,done_rate:R.length?(R.length-open.length)/R.length:0,
+   over30:open.filter(r=>r.days>30).length,noreply:open.filter(r=>!r.reply).length,oldest:d3.max(open,r=>r.days)||0}];}});
+dash.calc('dms_kind',{inputs:['dmsfeed'],title:'各問題類型的工單狀態',description:'工單依問題類型與狀態計數。',fn:(rows)=>fbGroup(rows,'kind')});
+dash.calc('dms_store',{inputs:['dmsfeed'],title:'各門市的工單狀態',description:'工單依門市與狀態計數。',fn:(rows)=>fbGroup(rows,'store')});
+dash.calc('dms_open',{inputs:['dmsfeed'],title:'未結案的工單',description:'狀態不是已完成的工單，依已等待天數由多到少排序。',
+ fn:(rows)=>(rows||[]).filter(r=>r.status!=='Completed').sort((a,b)=>b.days-a.days)});
+dash.calc('dms_gantt',{inputs:['dmsfeed'],title:'DMS 工單時程',description:'有建立日的工單；已結案畫到完成日，未結案畫到今天。',
+ fn:(rows)=>{
+  const parse=d3.utcParse('%Y-%m-%d'),fmt=d3.utcFormat('%Y-%m-%d'),today=new Date();
+  return (rows||[]).map(r=>{
+    const s=parse(r.raised);if(!s)return null;
+    const done=r.status==='Completed';
+    const e=done?parse(r.updated):null;const end=done?(e&&e>=s?e:s):today;
+    return {name:(r.id?r.id+' ':'')+r.name,owner:r.store,status:r.status,category:r.kind,start:fmt(s),end:fmt(end),days:Math.max(0,Math.floor((end-s)/864e5))};
+  }).filter(Boolean).sort((a,b)=>a.start<b.start?-1:a.start>b.start?1:0);
+ }});
+
 /* tooltip helper: element lives inside the drawing's own box */
 function tipFor(box){
   const t=document.createElement('div');t.className='pj-tip';box.appendChild(t);
@@ -635,7 +704,7 @@ function stackedBars(el,id,key){
 dash.draw('owners',(el)=>stackedBars(el,'owners','owner'));
 dash.draw('cats',(el)=>stackedBars(el,'categories','category'));
 
-var GF={proj:'',req:'',fb:''};
+var GF={proj:'',req:'',fb:'',dms:''};
 function makeGantt(cfg){
   let GV='open';
   const ROWS=(g)=>g.data.filter(d=>(GV!=='open'||d.status!=='Completed')&&(!GF[cfg.gg]||d.category===GF[cfg.gg]));
@@ -686,6 +755,7 @@ function makeGantt(cfg){
 }
 makeGantt({gg:'proj',calc:'gantt',sel:'gcat',axis:'axis',gantt:'gantt',noun:'專案'});
 makeGantt({gg:'req',calc:'req_gantt',sel:'gcat_r',axis:'axis_r',gantt:'gantt_r',noun:'需求',extra:['reqt']});
+makeGantt({gg:'dms',calc:'dms_gantt',sel:'gcat_d',axis:'axis_d',gantt:'gantt_d',noun:'工單',extra:['dmst']});
 makeGantt({gg:'fb',calc:'fb_gantt',sel:'gcat_f',axis:'axis_f',gantt:'gantt_f',noun:'回饋',extra:['fbt','fbt_empty']});
 
 function listTable(tb,id,cols,flt){
@@ -736,9 +806,17 @@ dash.draw('fbt_empty',(el)=>{const g=dash.data('fb_open');el.textContent=(g.stat
 dash.draw('fbsrc',(el)=>stackedBars(el,'fb_src','source'));
 dash.draw('fbkind',(el)=>stackedBars(el,'fb_kind','kind'));
 dash.draw('fbstore',(el)=>stackedBars(el,'fb_store','store'));
+
+num('d_total','dms_kpis','total');num('d_open','dms_kpis','open');num('d_done','dms_kpis','done');num('d_over','dms_kpis','over30');num('d_nore','dms_kpis','noreply');num('d_old','dms_kpis','oldest');
+dash.draw('d_done_d',(el)=>{const g=dash.data('dms_kpis');el.textContent=(g.status==='ok'&&g.data[0])?'結案率 '+d3.format('.0%')(g.data[0].done_rate):'—';});
+dash.draw('dmst',(tb)=>{listTable(tb,'dms_open',['id','name','store','kind','status','days','reply'],d=>!GF.dms||d.kind===GF.dms);});
+dash.draw('dmst_empty',(el)=>{const g=dash.data('dms_open');el.textContent=(g.status==='ok'&&g.data.length===0)?'目前沒有未結案的工單。':(g.status==='error'?'工單資料暫時讀不到，請稍後重新整理。':'');});
+dash.draw('dmskind',(el)=>stackedBars(el,'dms_kind','kind'));
+dash.draw('dmsstore',(el)=>stackedBars(el,'dms_store','store'));
+for(const k of ['_d']){dash.draw('lg_on2'+k,(el)=>{el.style.background='#0569e9';});dash.draw('lg_open'+k,(el)=>{el.style.background=COLORS.Open;});}
 /* 單位與三大區塊切換 */
 (function(){
-  const names=['projects','req','feedback','crm'];
+  const names=['projects','req','feedback','dms','crm'];
   const btns=[...document.querySelectorAll('.pj-tabs button')];
   const units=[...document.querySelectorAll('[data-unit]')];
   const h1=document.getElementById('title');
@@ -753,7 +831,7 @@ dash.draw('fbstore',(el)=>stackedBars(el,'fb_store','store'));
     document.querySelectorAll('[data-tabpanel]').forEach(p=>{p.hidden=p.dataset.tabpanel!==t;});
     try{sessionStorage.setItem('pj-tab',t);}catch(e){}
     if(push){try{history.replaceState(null,'','#'+t);}catch(e){}}
-    ['axis','gantt','axis_r','gantt_r','axis_f','gantt_f'].forEach(n=>dash.draw(n));
+    ['axis','gantt','axis_r','gantt_r','axis_f','gantt_f','axis_d','gantt_d'].forEach(n=>dash.draw(n));
   }
   btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.t,true)));
   units.forEach(u=>u.addEventListener('click',()=>show(u.dataset.unit==='crm'?'crm':lastOps,true)));
