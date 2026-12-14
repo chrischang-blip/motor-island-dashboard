@@ -70,7 +70,10 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);padding:24px max(
 .pj-brand{display:flex;align-items:center;gap:12px}
 .pj-mark{width:40px;height:40px;border-radius:12px;background:var(--ci-lime);color:#000;display:grid;place-items:center;font-weight:800;font-size:18px}
 .pj-bn{font-size:20px;font-weight:700;line-height:1.1}.pj-bs{font-size:12px;letter-spacing:.14em;color:var(--ci-lime);margin-top:2px}
-.pj-tag{font-size:12px;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px;color:#fff}
+.pj-units{display:flex;gap:6px}
+.pj-tag{font:inherit;font-size:12px;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px;color:#fff;background:transparent;cursor:pointer}
+.pj-tag[aria-pressed="true"]{background:#d9ff00;color:#000;border-color:#d9ff00;font-weight:700}
+.pj-crm li{margin:4px 0}.pj-crm code{font-size:13px}
 .pj-nav{position:sticky;top:0;z-index:6;display:flex;gap:8px;flex-wrap:wrap;padding:8px 0 12px;background:var(--color-bg)}
 .pj-nav a{font-size:13px;font-weight:600;text-decoration:none;color:var(--color-fg);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:999px;padding:6px 14px}
 .pj-nav a:hover{background:var(--ci-blue);border-color:var(--ci-blue);color:#fff}
@@ -122,7 +125,7 @@ body:has(.pj-theme[aria-pressed="true"]),html:has(.pj-theme[aria-pressed="true"]
 </style></head><body>
 
 <div class="pj">
-  <header class="pj-hero"><div class="pj-brand"><div class="pj-mark">貳</div><div><div class="pj-bn">貳輪嶼</div><div class="pj-bs">MOTOR ISLAND</div></div></div><div class="pj-right"><span class="pj-tag">營運管理部</span><button type="button" class="pj-theme" data-draw="themebtn" aria-pressed="false" aria-label="切換深色或淺色模式"></button></div></header>
+  <header class="pj-hero"><div class="pj-brand"><div class="pj-mark">貳</div><div><div class="pj-bn">貳輪嶼</div><div class="pj-bs">MOTOR ISLAND</div></div></div><div class="pj-right"><div class="pj-units" role="group" aria-label="單位"><button type="button" class="pj-tag" data-unit="ops" aria-pressed="true">營運管理部</button><button type="button" class="pj-tag" data-unit="crm" aria-pressed="false">客戶關係部</button></div><button type="button" class="pj-theme" data-draw="themebtn" aria-pressed="false" aria-label="切換深色或淺色模式"></button></div></header>
   <h1 id="title">貳輪嶼專案管理儀表板</h1>
   <div class="pj-tabs" role="group" aria-label="儀表板區塊"><button type="button" data-t="projects" aria-pressed="true">專案事項</button><button type="button" data-t="req" aria-pressed="false">系統需求</button><button type="button" data-t="feedback" aria-pressed="false">回饋追蹤</button></div>
   <div data-tabpanel="projects">
@@ -174,7 +177,7 @@ body:has(.pj-theme[aria-pressed="true"]),html:has(.pj-theme[aria-pressed="true"]
   <p class="pj-note">有開始日的專案才會出現。未完成的從開始日畫到到期日，沒填到期日就畫到今天，看已經進行多久；已完成的畫到完成日，沒填則只標示起點。預設只看未完成。</p>
   <div class="pj-panel">
     <div class="pj-legend"><span><i style="background:var(--color-ok)"></i>已完成</span><span><i data-draw="lg_on2" style="background:var(--color-fg-muted)"></i>進行中</span><span><i style="background:var(--color-warn)"></i>暫緩</span><span><i data-draw="lg_open" style="background:var(--color-fg-muted)"></i>新提出</span><span><i style="background:var(--color-bad);width:2px;height:10px"></i>今天</span></div>
-    <div class="pj-seg" role="group" aria-label="甘特圖顯示範圍"><button type="button" class="pj-b" data-gv="open" aria-pressed="true">未完成</button><button type="button" class="pj-b" data-gv="all" aria-pressed="false">全部</button><select class="dash-select" data-draw="gcat" aria-label="依分類篩選甘特圖" data-source="gantt"></select></div>
+    <div class="pj-seg" role="group" aria-label="甘特圖顯示範圍"><button type="button" class="pj-b" data-gg="proj" data-gv="open" aria-pressed="true">未完成</button><button type="button" class="pj-b" data-gg="proj" data-gv="all" aria-pressed="false">全部</button><select class="dash-select" data-draw="gcat" aria-label="依分類篩選甘特圖" data-source="gantt"></select></div>
     <div class="pj-axis" data-draw="axis" data-source="gantt"></div>
     <div class="pj-gantt" data-draw="gantt" data-source="gantt">—</div>
   </div>
@@ -191,6 +194,7 @@ body:has(.pj-theme[aria-pressed="true"]),html:has(.pj-theme[aria-pressed="true"]
 
   </div>
   <div data-tabpanel="req" hidden>
+  <nav class="pj-nav" aria-label="段落導覽"><a href="#h-req">指標</a><a href="#h-reqopen">未結案需求</a><a href="#h-reqgantt">時程甘特圖</a></nav>
   <h2 id="h-req">系統需求追蹤</h2>
   <p class="pj-note">來自「系統需求清單」分頁；等待天數從提出日算到今天。</p>
   <div class="pj-kpis" id="req-kpis" data-source="req_kpis">
@@ -200,6 +204,7 @@ body:has(.pj-theme[aria-pressed="true"]),html:has(.pj-theme[aria-pressed="true"]
     <div class="pj-card"><div class="pj-l">最久已等待</div><span class="pj-v dash-skeleton" data-draw="r_old" data-source="req_kpis" data-field="oldest" data-row="0">—</span><div class="pj-d">天（未結案中）</div></div>
     <div class="pj-card"><div class="pj-l">未填最後更新日</div><span class="pj-v dash-skeleton" data-draw="r_nou" data-source="req_kpis" data-field="noupdate" data-row="0">—</span><div class="pj-d">未結案需求</div></div>
   </div>
+  <h2 id="h-reqopen">未結案的系統需求</h2>
   <div class="pj-panel pj-twrap">
     <table data-source="req_open" data-row-key="name">
       <thead><tr><th data-field="name">需求</th><th data-field="category">分類</th><th data-field="owner">負責人</th><th data-field="status">狀態</th><th data-field="days">已等待（天）</th><th data-field="progress">最新進展</th></tr></thead>
@@ -212,8 +217,18 @@ body:has(.pj-theme[aria-pressed="true"]),html:has(.pj-theme[aria-pressed="true"]
     <div class="pj-bars" data-draw="reqcats" data-source="req_cats">—</div>
   </div>
 
+  <h2 id="h-reqgantt">時程甘特圖</h2>
+  <p class="pj-note">有開案日的需求才會出現。未完成的從開案日畫到預計上線日，沒填就畫到今天；已完成的畫到完成日，沒填則只標示起點。預設只看未完成，可用分類下拉篩選。</p>
+  <div class="pj-panel">
+    <div class="pj-legend"><span><i style="background:var(--color-ok)"></i>已完成</span><span><i data-draw="lg_on2_r" style="background:var(--color-fg-muted)"></i>進行中</span><span><i style="background:var(--color-warn)"></i>暫緩</span><span><i data-draw="lg_open_r" style="background:var(--color-fg-muted)"></i>新提出</span><span><i style="background:var(--color-bad);width:2px;height:10px"></i>今天</span></div>
+    <div class="pj-seg" role="group" aria-label="甘特圖顯示範圍"><button type="button" class="pj-b" data-gg="req" data-gv="open" aria-pressed="true">未完成</button><button type="button" class="pj-b" data-gg="req" data-gv="all" aria-pressed="false">全部</button><select class="dash-select" data-draw="gcat_r" aria-label="依分類篩選甘特圖" data-source="req_gantt"></select></div>
+    <div class="pj-axis" data-draw="axis_r" data-source="req_gantt"></div>
+    <div class="pj-gantt" data-draw="gantt_r" data-source="req_gantt">—</div>
+  </div>
+
   </div>
   <div data-tabpanel="feedback" hidden>
+  <nav class="pj-nav" aria-label="段落導覽"><a href="#h-fb">指標</a><a href="#h-fbopen">未結案回饋</a><a href="#h-fbgantt">時程甘特圖</a><a href="#h-fbsrc">來源與分類</a></nav>
   <h2 id="h-fb">回饋追蹤</h2>
   <p class="pj-note">來自「回饋追蹤」分頁（門市與使用者提出的回饋）；已等待天數從回饋時間算到今天。回饋人員姓名、附件與備註欄不會顯示。</p>
   <div class="pj-kpis" id="fb-kpis" data-source="fb_kpis">
@@ -241,6 +256,29 @@ body:has(.pj-theme[aria-pressed="true"]),html:has(.pj-theme[aria-pressed="true"]
   <div class="pj-panel"><div class="pj-bars" data-draw="fbkind" data-source="fb_kind">—</div></div>
   <h2 id="h-fbstore">各門市的回饋狀態</h2>
   <div class="pj-panel"><div class="pj-bars" data-draw="fbstore" data-source="fb_store">—</div></div>
+  <h2 id="h-fbgantt">時程甘特圖</h2>
+  <p class="pj-note">從回饋時間畫到結案（最後更新日）；未結案的畫到今天，看已經等待多久。分類用「回饋分類」。預設只看未完成，可用分類下拉篩選。</p>
+  <div class="pj-panel">
+    <div class="pj-legend"><span><i style="background:var(--color-ok)"></i>已結案</span><span><i data-draw="lg_on2_f" style="background:var(--color-fg-muted)"></i>進行中</span><span><i style="background:var(--color-warn)"></i>暫緩</span><span><i data-draw="lg_open_f" style="background:var(--color-fg-muted)"></i>新提出</span><span><i style="background:var(--color-bad);width:2px;height:10px"></i>今天</span></div>
+    <div class="pj-seg" role="group" aria-label="甘特圖顯示範圍"><button type="button" class="pj-b" data-gg="fb" data-gv="open" aria-pressed="true">未結案</button><button type="button" class="pj-b" data-gg="fb" data-gv="all" aria-pressed="false">全部</button><select class="dash-select" data-draw="gcat_f" aria-label="依分類篩選甘特圖" data-source="fb_gantt"></select></div>
+    <div class="pj-axis" data-draw="axis_f" data-source="fb_gantt"></div>
+    <div class="pj-gantt" data-draw="gantt_f" data-source="fb_gantt">—</div>
+  </div>
+  </div>
+  <div data-tabpanel="crm" hidden class="pj-crm">
+  <h2 id="h-crm">客戶關係部：品質與客訴案件結案追蹤</h2>
+  <p class="pj-note">這個單位的資料來源還在建立中，目前沒有案件資料，所以這裡先不顯示任何數字。</p>
+  <div class="pj-panel">
+    <p><b>預計追蹤的重點</b></p>
+    <ul>
+      <li>案件從受理到結案的進度，以及目前未結案的件數</li>
+      <li>平均結案天數，與超過期限（例如 7 天）仍未結案的案件</li>
+      <li>依案件類型（品質、客訴、其他）、來源、負責人的結案狀況</li>
+      <li>時程甘特圖與分類篩選，版面與營運管理部相同</li>
+    </ul>
+    <p><b>建議的資料欄位</b>（在試算表新增「客訴追蹤」分頁後，就能接進來）</p>
+    <p>案件編號、受理日、來源、案件類型、車型或門市、內容摘要、負責人、狀態（Open／Pending／On going／Closed）、期限、最後更新日、結案日、處理結果</p>
+  </div>
   </div>
   <details id="how"><summary>資料怎麼維護與更新</summary>
     <p>儀表板直接讀取「[營運管理部] 業務事項」試算表，改表格、重新整理儀表板就會更新，不需要另外維護第二份資料。</p>
@@ -369,6 +407,28 @@ dash.calc('gantt',{inputs:['feed'],title:'有日期的項目時程',description:
     const e=parse(r['完成日'])||parse(r['到期日']);const done=r['狀態']==='Completed';
     const end=e||(done?s:today);
     return {name:r['名稱'],kind:r['類型'],owner:r['負責人'],status:r['狀態'],category:r['分類'],start:fmt(s),end:fmt(end),days:Math.max(0,Math.floor((end-s)/864e5))};
+  }).filter(Boolean).sort((a,b)=>a.start<b.start?-1:a.start>b.start?1:0);
+ }});
+
+dash.calc('req_gantt',{inputs:['reqfeed'],title:'系統需求時程',description:'有開案日的需求；未結案畫到預計上線日（沒填畫到今天），已完成畫到完成日。',
+ fn:(rows)=>{
+  const parse=d3.utcParse('%Y-%m-%d'),fmt=d3.utcFormat('%Y-%m-%d'),today=new Date();
+  return (rows||[]).map(r=>{
+    const s=parse(r.raised);if(!s)return null;
+    const done=r.status==='Completed';
+    let e=parse(r.done)||parse(r.due);const end=e?(e<s?s:e):(done?s:today);
+    return {name:r.name,owner:r.owner,status:r.status,category:r.category,start:fmt(s),end:fmt(end),days:Math.max(0,Math.floor((end-s)/864e5))};
+  }).filter(Boolean).sort((a,b)=>a.start<b.start?-1:a.start>b.start?1:0);
+ }});
+
+dash.calc('fb_gantt',{inputs:['fbfeed'],title:'回饋時程',description:'有回饋時間的項目；已結案畫到最後更新日，未結案畫到今天。',
+ fn:(rows)=>{
+  const parse=d3.utcParse('%Y-%m-%d'),fmt=d3.utcFormat('%Y-%m-%d'),today=new Date();
+  return (rows||[]).map(r=>{
+    const s=parse(r.raised);if(!s)return null;
+    const done=r.status==='Completed';
+    let e=done?parse(r.updated):null;const end=done?(e&&e>=s?e:s):today;
+    return {name:(r.id?r.id+' ':'')+r.name,owner:r.owner,status:r.status,category:r.kind,start:fmt(s),end:fmt(end),days:Math.max(0,Math.floor((end-s)/864e5))};
   }).filter(Boolean).sort((a,b)=>a.start<b.start?-1:a.start>b.start?1:0);
  }});
 
@@ -531,6 +591,7 @@ dash.draw('lg_on',(el)=>{el.style.background='#0569e9';});
 dash.draw('lg_on2',(el)=>{el.style.background='#0569e9';});
 dash.draw('lg_open0',(el)=>{el.style.background=COLORS.Open;});
 dash.draw('lg_open',(el)=>{el.style.background=COLORS.Open;});
+for(const k of ['_r','_f']){dash.draw('lg_on2'+k,(el)=>{el.style.background='#0569e9';});dash.draw('lg_open'+k,(el)=>{el.style.background=COLORS.Open;});}
 
 dash.draw('lede',(el)=>{
   const g=dash.data('kpis');
@@ -573,57 +634,63 @@ function stackedBars(el,id,key){
 dash.draw('owners',(el)=>stackedBars(el,'owners','owner'));
 dash.draw('cats',(el)=>stackedBars(el,'categories','category'));
 
-let GV='open',GC='';
-const GROWS=(g)=>g.data.filter(d=>(GV!=='open'||d.status!=='Completed')&&(!GC||d.category===GC));
-document.querySelectorAll('[data-gv]').forEach(b=>b.addEventListener('click',()=>{GV=b.dataset.gv;document.querySelectorAll('[data-gv]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));dash.draw('axis');dash.draw('gantt');}));
-const SCOPE=()=>{const g=dash.data('gantt');if(g.status!=='ok'||!GROWS(g).length)return null;
-  const R=GROWS(g);const p=d3.utcParse('%Y-%m-%d');const s=d3.min(R,d=>p(d.start)),e=d3.max([new Date(),...R.map(d=>p(d.end))]);
-  const a=d3.utcMonth.floor(s),b=d3.utcMonth.offset(d3.utcMonth.ceil(e),0);const pad=(b-a)*0.02;return {a,b:new Date(+b+pad),p};};
-dash.draw('gcat',(sel)=>{
-  const g=dash.data('gantt');
-  const cats=g.status==='ok'?Array.from(new Set(g.data.map(d=>d.category).filter(Boolean))).sort():[];
-  sel.replaceChildren(new Option('全部分類',''),...cats.map(c=>new Option(c,c)));
-  if(GC&&!cats.includes(GC))GC='';
-  sel.value=GC;
-  sel.onchange=()=>{GC=sel.value;dash.draw('axis');dash.draw('gantt');};
-});
-dash.draw('axis',(el)=>{
-  el.replaceChildren();const sc=SCOPE();if(!sc)return;
-  [['分類','calc(-1*(var(--gc) + var(--gt) + 2*var(--cds-gap-sm)))'],['專案','calc(-1*(var(--gt) + var(--cds-gap-sm)))']].forEach(([l,o])=>{const h=document.createElement('span');h.className='pj-axh';h.style.left=o;h.textContent=l;el.appendChild(h);});
-  const x=d=>(d-sc.a)/(sc.b-sc.a)*100;
-  const ms=d3.utcMonth.range(sc.a,sc.b);const step=Math.max(1,Math.ceil(ms.length*62/Math.max(el.clientWidth,1)));
-  ms.forEach((m,i)=>{if(i%step)return;const s=document.createElement('span');s.style.left=x(m)+'%';s.textContent=d3.utcFormat('%Y-%m')(m);el.appendChild(s);});
-});
-dash.draw('gantt',(el)=>{
-  const g=dash.data('gantt');
-  if(g.status==='loading'){el.textContent='—';return;}
-  if(g.status!=='ok'){el.replaceChildren(Object.assign(document.createElement('div'),{className:'pj-err',textContent:'這個圖表暫時無法載入。'}));return;}
-  el.style.position='relative';el.replaceChildren();
-  const sc=SCOPE();if(!sc){el.textContent='符合條件的項目是空的，或這些項目還沒填開始日。';return;}
-  const x=d=>(d-sc.a)/(sc.b-sc.a)*100;const tip=tipFor(el);
-  GROWS(g).forEach(d=>{
-    const row=document.createElement('div');row.className='pj-grow';
-    const cg=document.createElement('div');cg.className='pj-cat';cg.textContent=d.category||'待分類';cg.title=cg.textContent;
-    const n=document.createElement('div');n.className='pj-n';n.textContent=d.name;n.title=d.name;
-    const t=document.createElement('div');t.className='pj-trk';
-    const s=sc.p(d.start),e=sc.p(d.end);const c=colOf(d.status);
-    const lab=d.name+'（'+(d.owner||'')+'）· '+(STATUS_ZH[d.status]||d.status)+' · '+d.start+(d.status==='Completed'&&d.days===0?' 提出':' 起 '+d.days+' 天');
-    t.setAttribute('role','img');t.setAttribute('aria-label',lab);
-    let m;
-    if(d.status==='Completed'&&d.days===0){m=document.createElement('div');m.className='pj-dot';m.style.left=x(s)+'%';}
-    else{m=document.createElement('div');m.className='pj-bar';m.style.left=x(s)+'%';m.style.width=Math.max(0.4,x(e)-x(s))+'%';}
-    m.style.background=c;
-    t.addEventListener('mousemove',ev=>tip.show(lab,ev));t.addEventListener('mouseleave',tip.hide);
-    t.appendChild(m);
-    const td=document.createElement('div');td.className='pj-today';td.style.left=x(new Date())+'%';t.appendChild(td);
-    row.append(cg,n,t);el.appendChild(row);
+var GF={proj:'',req:'',fb:''};
+function makeGantt(cfg){
+  let GV='open';
+  const ROWS=(g)=>g.data.filter(d=>(GV!=='open'||d.status!=='Completed')&&(!GF[cfg.gg]||d.category===GF[cfg.gg]));
+  document.querySelectorAll('[data-gg="'+cfg.gg+'"]').forEach(b=>b.addEventListener('click',()=>{GV=b.dataset.gv;document.querySelectorAll('[data-gg="'+cfg.gg+'"]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));dash.draw(cfg.axis);dash.draw(cfg.gantt);}));
+  const SCOPE=()=>{const g=dash.data(cfg.calc);if(g.status!=='ok'||!ROWS(g).length)return null;
+    const R=ROWS(g);const p=d3.utcParse('%Y-%m-%d');const s=d3.min(R,d=>p(d.start)),e=d3.max([new Date(),...R.map(d=>p(d.end))]);
+    const a=d3.utcMonth.floor(s),b=d3.utcMonth.offset(d3.utcMonth.ceil(e),0);const pad=(b-a)*0.02;return {a,b:new Date(+b+pad),p};};
+  dash.draw(cfg.sel,(sel)=>{
+    const g=dash.data(cfg.calc);
+    const cats=g.status==='ok'?Array.from(new Set(g.data.map(d=>d.category).filter(Boolean))).sort():[];
+    sel.replaceChildren(new Option('全部分類',''),...cats.map(c=>new Option(c,c)));
+    if(GF[cfg.gg]&&!cats.includes(GF[cfg.gg]))GF[cfg.gg]='';
+    sel.value=GF[cfg.gg];
+    sel.onchange=()=>{GF[cfg.gg]=sel.value;dash.draw(cfg.axis);dash.draw(cfg.gantt);(cfg.extra||[]).forEach(n=>dash.draw(n));};
   });
-});
+  dash.draw(cfg.axis,(el)=>{
+    el.replaceChildren();const sc=SCOPE();if(!sc)return;
+    [['分類','calc(-1*(var(--gc) + var(--gt) + 2*var(--cds-gap-sm)))'],[cfg.noun,'calc(-1*(var(--gt) + var(--cds-gap-sm)))']].forEach(([l,o])=>{const h=document.createElement('span');h.className='pj-axh';h.style.left=o;h.textContent=l;el.appendChild(h);});
+    const x=d=>(d-sc.a)/(sc.b-sc.a)*100;
+    const ms=d3.utcMonth.range(sc.a,sc.b);const step=Math.max(1,Math.ceil(ms.length*62/Math.max(el.clientWidth,1)));
+    ms.forEach((m,i)=>{if(i%step)return;const s=document.createElement('span');s.style.left=x(m)+'%';s.textContent=d3.utcFormat('%Y-%m')(m);el.appendChild(s);});
+  });
+  dash.draw(cfg.gantt,(el)=>{
+    const g=dash.data(cfg.calc);
+    if(g.status==='loading'){el.textContent='—';return;}
+    if(g.status!=='ok'){el.replaceChildren(Object.assign(document.createElement('div'),{className:'pj-err',textContent:'這個圖表暫時無法載入。'}));return;}
+    el.style.position='relative';el.replaceChildren();
+    const sc=SCOPE();if(!sc){el.textContent='符合條件的項目是空的，或這些項目還沒填開始日。';return;}
+    const x=d=>(d-sc.a)/(sc.b-sc.a)*100;const tip=tipFor(el);
+    ROWS(g).forEach(d=>{
+      const row=document.createElement('div');row.className='pj-grow';
+      const cg=document.createElement('div');cg.className='pj-cat';cg.textContent=d.category||'待分類';cg.title=cg.textContent;
+      const n=document.createElement('div');n.className='pj-n';n.textContent=d.name;n.title=d.name;
+      const t=document.createElement('div');t.className='pj-trk';
+      const s=sc.p(d.start),e=sc.p(d.end);const c=colOf(d.status);
+      const lab=d.name+'（'+(d.owner||'')+'）· '+(STATUS_ZH[d.status]||d.status)+' · '+d.start+(d.status==='Completed'&&d.days===0?' 起':' 起 '+d.days+' 天');
+      t.setAttribute('role','img');t.setAttribute('aria-label',lab);
+      let m;
+      if(d.status==='Completed'&&d.days===0){m=document.createElement('div');m.className='pj-dot';m.style.left=x(s)+'%';}
+      else{m=document.createElement('div');m.className='pj-bar';m.style.left=x(s)+'%';m.style.width=Math.max(0.4,x(e)-x(s))+'%';}
+      m.style.background=c;
+      t.addEventListener('mousemove',ev=>tip.show(lab,ev));t.addEventListener('mouseleave',tip.hide);
+      t.appendChild(m);
+      const td=document.createElement('div');td.className='pj-today';td.style.left=x(new Date())+'%';t.appendChild(td);
+      row.append(cg,n,t);el.appendChild(row);
+    });
+  });
+}
+makeGantt({gg:'proj',calc:'gantt',sel:'gcat',axis:'axis',gantt:'gantt',noun:'專案'});
+makeGantt({gg:'req',calc:'req_gantt',sel:'gcat_r',axis:'axis_r',gantt:'gantt_r',noun:'需求',extra:['reqt']});
+makeGantt({gg:'fb',calc:'fb_gantt',sel:'gcat_f',axis:'axis_f',gantt:'gantt_f',noun:'回饋',extra:['fbt','fbt_empty']});
 
-function listTable(tb,id,cols){
+function listTable(tb,id,cols,flt){
   const g=dash.data(id);tb.replaceChildren();
   if(g.status!=='ok')return 0;
-  g.data.forEach(d=>{const tr=document.createElement('tr');tr.dataset.key=encodeURIComponent(d.name);
+  (flt?g.data.filter(flt):g.data).forEach(d=>{const tr=document.createElement('tr');tr.dataset.key=encodeURIComponent(d.name);
     cols.forEach(c=>{const td=document.createElement('td');let v=d[c];
       if(c==='status'){const p=document.createElement('span');p.className='pj-pill';p.textContent=STATUS_ZH[v]||v;p.style.borderColor=colOf(v);td.appendChild(p);}
       else{td.textContent=(c==='days'&&v<0)?'—':(v===''||v==null?'（未填）':v);if(c==='progress'||c==='reply')td.className='pj-prog';}
@@ -639,7 +706,7 @@ dash.draw('stl_empty',(el)=>{const g=dash.data('stale');el.textContent=(g.status
 num('r_total','req_kpis','total');num('r_open','req_kpis','open');num('r_done','req_kpis','done');num('r_old','req_kpis','oldest');num('r_nou','req_kpis','noupdate');
 dash.draw('lg_on3',(el)=>{el.style.background='#0569e9';});
 dash.draw('lg_open2',(el)=>{el.style.background=COLORS.Open;});
-dash.draw('reqt',(tb)=>{listTable(tb,'req_open',['name','category','owner','status','days','progress']);});
+dash.draw('reqt',(tb)=>{listTable(tb,'req_open',['name','category','owner','status','days','progress'],d=>!GF.req||d.category===GF.req);});
 dash.draw('reqt_empty',(el)=>{const g=dash.data('req_open');el.textContent=(g.status==='ok'&&g.data.length===0)?'目前沒有未結案的系統需求。':'';});
 dash.draw('reqcats',(el)=>stackedBars(el,'req_cats','category'));
 dash.draw('high',(tb)=>{
@@ -663,25 +730,35 @@ dash.draw('themebtn',(el)=>{
 
 num('f_total','fb_kpis','total');num('f_open','fb_kpis','open');num('f_done','fb_kpis','done');num('f_over','fb_kpis','over30');num('f_nore','fb_kpis','noreply');num('f_old','fb_kpis','oldest');
 dash.draw('f_done_d',(el)=>{const g=dash.data('fb_kpis');el.textContent=(g.status==='ok'&&g.data[0])?'結案率 '+d3.format('.0%')(g.data[0].done_rate):'—';});
-dash.draw('fbt',(tb)=>{listTable(tb,'fb_open',['id','name','source','store','kind','status','owner','days','reply']);});
+dash.draw('fbt',(tb)=>{listTable(tb,'fb_open',['id','name','source','store','kind','status','owner','days','reply'],d=>!GF.fb||d.kind===GF.fb);});
 dash.draw('fbt_empty',(el)=>{const g=dash.data('fb_open');el.textContent=(g.status==='ok'&&g.data.length===0)?'目前沒有未結案的回饋。':(g.status==='error'?'回饋資料暫時讀不到，請稍後重新整理。':'');});
 dash.draw('fbsrc',(el)=>stackedBars(el,'fb_src','source'));
 dash.draw('fbkind',(el)=>stackedBars(el,'fb_kind','kind'));
 dash.draw('fbstore',(el)=>stackedBars(el,'fb_store','store'));
-/* 三大區塊切換 */
+/* 單位與三大區塊切換 */
 (function(){
-  const names=['projects','req','feedback'];
+  const names=['projects','req','feedback','crm'];
   const btns=[...document.querySelectorAll('.pj-tabs button')];
+  const units=[...document.querySelectorAll('[data-unit]')];
+  const h1=document.getElementById('title');
+  let lastOps='projects';
   function show(t,push){
     if(!names.includes(t))t='projects';
+    const crm=t==='crm';if(!crm)lastOps=t;
     btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t?'true':'false'));
+    units.forEach(u=>u.setAttribute('aria-pressed',(u.dataset.unit==='crm')===crm?'true':'false'));
+    document.querySelector('.pj-tabs').hidden=crm;
+    if(h1)h1.textContent=crm?'貳輪嶼客戶關係部儀表板':'貳輪嶼專案管理儀表板';
     document.querySelectorAll('[data-tabpanel]').forEach(p=>{p.hidden=p.dataset.tabpanel!==t;});
+    try{sessionStorage.setItem('pj-tab',t);}catch(e){}
     if(push){try{history.replaceState(null,'','#'+t);}catch(e){}}
-    dash.draw('axis');dash.draw('gantt');
+    ['axis','gantt','axis_r','gantt_r','axis_f','gantt_f'].forEach(n=>dash.draw(n));
   }
   btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.t,true)));
+  units.forEach(u=>u.addEventListener('click',()=>show(u.dataset.unit==='crm'?'crm':lastOps,true)));
   window.addEventListener('hashchange',()=>show(location.hash.slice(1),false));
-  show(location.hash.slice(1),false);
+  let st='';try{st=sessionStorage.getItem('pj-tab')||'';}catch(e){}
+  show(location.hash.slice(1)||st,false);
 })();
 </script>
 
