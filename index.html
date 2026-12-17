@@ -70,7 +70,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);padding:24px max(
 .pj-brand{display:flex;align-items:center;gap:12px}
 .pj-mark{width:40px;height:40px;border-radius:12px;background:var(--ci-lime);color:#000;display:grid;place-items:center;font-weight:800;font-size:18px}
 .pj-bn{font-size:20px;font-weight:700;line-height:1.1}.pj-bs{font-size:12px;letter-spacing:.14em;color:var(--ci-lime);margin-top:2px}
-.pj-units{display:flex;gap:6px}
+.pj-units{display:flex;flex-wrap:wrap;gap:6px}
 .pj-tag{font:inherit;font-size:12px;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px;color:#fff;background:transparent;cursor:pointer}
 .pj-tag[aria-pressed="true"]{background:#d9ff00;color:#000;border-color:#d9ff00;font-weight:700}
 .pj-crm li{margin:4px 0}.pj-crm code{font-size:13px}
@@ -102,8 +102,8 @@ html,body{background:#fff!important}
 .pj{--color-bg:#fff;--color-panel:#fff;--color-fg:#111;--color-fg-muted:#5f6368;--color-border-line:#e3e3e3;color-scheme:light;background:#fff;padding:12px 0}
 .pj-nav{background:#fff}
 .pj th{background:#eaeaea!important;color:#000!important}
-#kpis{grid-template-columns:repeat(4,1fr)}
-@media(max-width:760px){#kpis{grid-template-columns:repeat(2,1fr)}}
+.pj-kpis.k8{grid-template-columns:repeat(4,1fr)}
+@media(max-width:760px){.pj-kpis.k8{grid-template-columns:repeat(2,1fr)}}
 .pj-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
 .pj-tabs button{font:inherit;font-size:15px;font-weight:700;cursor:pointer;color:var(--color-fg);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:999px;padding:9px 22px}
 .pj-tabs button[aria-pressed="true"]{background:var(--ci-black);color:var(--ci-lime);border-color:var(--ci-black)}
@@ -111,7 +111,7 @@ html,body{background:#fff!important}
 [hidden]{display:none!important}
 .pj td.pj-nw{white-space:nowrap}
 .pj td.pj-prog{white-space:pre-line;min-width:220px;line-height:1.5}
-.pj-right{display:flex;align-items:center;gap:10px;margin-left:auto}
+.pj-right{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px;margin-left:auto}
 .pj-theme{font:inherit;font-size:12px;font-weight:700;cursor:pointer;color:#000;background:var(--ci-lime);border:0;border-radius:999px;padding:6px 14px;min-width:84px}
 .pj-theme:focus-visible{outline:2px solid #fff;outline-offset:2px}
 body:has(.pj-theme[aria-pressed="true"]),html:has(.pj-theme[aria-pressed="true"]){background:#0b0b0b!important}
@@ -125,74 +125,32 @@ body:has(.pj-theme[aria-pressed="true"]),html:has(.pj-theme[aria-pressed="true"]
 </style></head><body>
 
 <div class="pj">
-  <header class="pj-hero"><div class="pj-brand"><div class="pj-mark">貳</div><div><div class="pj-bn">貳輪嶼</div><div class="pj-bs">MOTOR ISLAND</div></div></div><div class="pj-right"><div class="pj-units" role="group" aria-label="單位"><button type="button" class="pj-tag" data-unit="ops" aria-pressed="true">營運管理部</button><button type="button" class="pj-tag" data-unit="crm" aria-pressed="false">客戶關係部</button></div><button type="button" class="pj-theme" data-draw="themebtn" aria-pressed="false" aria-label="切換深色或淺色模式"></button></div></header>
+  <header class="pj-hero"><div class="pj-brand"><div class="pj-mark">貳</div><div><div class="pj-bn">貳輪嶼</div><div class="pj-bs">MOTOR ISLAND</div></div></div><div class="pj-right"><div class="pj-units" role="group" aria-label="單位"><button type="button" class="pj-tag" data-unit="all" aria-pressed="true">總覽</button><button type="button" class="pj-tag" data-unit="ops" aria-pressed="false">營運管理部</button><button type="button" class="pj-tag" data-unit="crm" aria-pressed="false">客戶關係部</button><button type="button" class="pj-tag" data-unit="mkt" aria-pressed="false">行銷部</button><button type="button" class="pj-tag" data-unit="hr" aria-pressed="false">人力資源部</button><button type="button" class="pj-tag" data-unit="fin" aria-pressed="false">財務部</button></div><button type="button" class="pj-theme" data-draw="themebtn" aria-pressed="false" aria-label="切換深色或淺色模式"></button></div></header>
   <h1 id="title">貳輪嶼專案管理儀表板</h1>
-  <div class="pj-tabs" role="group" aria-label="儀表板區塊"><button type="button" data-t="projects" aria-pressed="true">專案事項</button><button type="button" data-t="req" aria-pressed="false">系統需求</button><button type="button" data-t="feedback" aria-pressed="false">回饋追蹤</button><button type="button" data-t="dms" aria-pressed="false">DMS 工單</button></div>
-  <div data-tabpanel="projects">
-  <nav class="pj-nav" aria-label="段落導覽"><a href="#h-dec">決策清單</a><a href="#h-high">高優先</a><a href="#h-stale">久未更新</a><a href="#h-gantt">時程甘特圖</a><a href="#h-owner">負責人</a></nav>
-
-  <p class="pj-sub" id="lede" data-draw="lede" data-source="kpis">—</p>
-  <div class="pj-banner" id="banner" data-draw="banner" data-source="proj_a">—</div>
-
-  <div class="pj-kpis" id="kpis" data-source="kpis">
-    <div class="pj-card"><div class="pj-l">專案總數</div><span class="pj-v dash-skeleton" data-draw="k_total" data-source="kpis" data-field="total" data-row="0">—</span><div class="pj-d">不含系統需求</div></div>
-    <div class="pj-card"><div class="pj-l">進行中</div><span class="pj-v dash-skeleton" data-draw="k_ongoing" data-source="kpis" data-field="ongoing" data-row="0">—</span><div class="pj-d">狀態 On going</div></div>
-    <div class="pj-card"><div class="pj-l">已完成</div><span class="pj-v dash-skeleton" data-draw="k_done" data-source="kpis" data-field="done" data-row="0">—</span><div class="pj-d" data-draw="k_done_d" data-source="kpis" data-field="done_rate" data-row="0">—</div></div>
-    <div class="pj-card"><div class="pj-l">高優先未完成</div><span class="pj-v dash-skeleton" data-draw="k_high" data-source="kpis" data-field="high_open" data-row="0">—</span><div class="pj-d">優先級 High 且未完成</div></div>
-    <div class="pj-card"><div class="pj-l">暫緩</div><span class="pj-v dash-skeleton" data-draw="k_req" data-source="kpis" data-field="pending" data-row="0">—</span><div class="pj-d">狀態 Pending</div></div>
-    <div class="pj-card"><div class="pj-l">需要決策</div><span class="pj-v dash-skeleton" data-draw="k_dec" data-source="kpis" data-field="decisions" data-row="0">—</span><div class="pj-d">已標記「需決策」且未完成</div></div>
-    <div class="pj-card"><div class="pj-l">超過 15 天沒更新</div><span class="pj-v dash-skeleton" data-draw="k_stale" data-source="kpis" data-field="stale" data-row="0">—</span><div class="pj-d" data-draw="k_stale_d" data-source="kpis" data-field="noupdate" data-row="0">—</div></div>
-    <div class="pj-card"><div class="pj-l">尚未排程</div><span class="pj-v dash-skeleton" data-draw="k_uns" data-source="kpis" data-field="unscheduled" data-row="0">—</span><div class="pj-d">未完成專案尚未填到期日</div></div>
-  </div>
-
-  <h2 id="h-dec">需要決策的事項</h2>
-  <p class="pj-note">在 Project & Task 的「需決策」欄打勾的專案會列在這裡，天數是距最後更新日（沒有就用開始日或提出日）。</p>
-  <div class="pj-panel pj-twrap">
-    <table data-source="decisions" data-row-key="name">
-      <thead><tr><th data-field="name">項目</th><th data-field="owner">負責人</th><th data-field="reason">卡關原因</th><th data-field="progress">最新進度</th><th data-field="days">已等待（天）</th></tr></thead>
-      <tbody data-draw="dec"></tbody>
-    </table>
-    <div class="pj-err" data-draw="dec_empty"></div>
-  </div>
-
-  <h2 id="h-high">優先級高的項目</h2>
-  <p class="pj-note">優先級（Priority）是 High、且尚未完成的專案。</p>
-  <div class="pj-panel pj-twrap">
-    <table data-source="highopen" data-row-key="name">
-      <thead><tr><th data-field="name">專案</th><th data-field="owner">負責人</th><th data-field="category">分類</th><th data-field="status">狀態</th><th data-field="progress">最新進度</th><th data-field="updated">最後更新日</th></tr></thead>
-      <tbody data-draw="high"></tbody>
-    </table>
-  </div>
-
-  <h2 id="h-stale">超過 15 天沒更新</h2>
-  <div class="pj-panel pj-twrap">
-    <table data-source="stale" data-row-key="name">
-      <thead><tr><th data-field="name">項目</th><th data-field="owner">負責人</th><th data-field="status">狀態</th><th data-field="progress">最新進度</th><th data-field="days">距今（天）</th></tr></thead>
-      <tbody data-draw="stl"></tbody>
-    </table>
-    <div class="pj-err" data-draw="stl_empty"></div>
-  </div>
-
-  <h2 id="h-gantt">時程甘特圖</h2>
-  <p class="pj-note">有開始日的專案才會出現。未完成的從開始日畫到到期日，沒填到期日就畫到今天，看已經進行多久；已完成的畫到完成日，沒填則只標示起點。預設只看未完成。</p>
+  <div class="pj-tabs" role="group" aria-label="營運管理部的區塊"><button type="button" data-t="projects" aria-pressed="true">專案組</button><button type="button" data-t="sys" aria-pressed="false">系統組</button><button type="button" data-t="req" aria-pressed="false">系統需求</button><button type="button" data-t="feedback" aria-pressed="false">回饋追蹤</button><button type="button" data-t="dms" aria-pressed="false">DMS 工單</button></div>
+  <div data-tabpanel="all">
+  <nav class="pj-nav" aria-label="段落導覽"><a href="#h-ovt">部門比較</a><a href="#h-ovbar">各部門進度</a><a href="#h-ovdec">決策清單</a><a href="#h-ovhigh">高優先</a><a href="#h-ovstale">久未更新</a></nav>
+  <p class="pj-sub" id="ov-lede">—</p>
+  <div class="pj-banner" id="ov-banner">—</div>
+  <div class="pj-kpis k8" id="ov-kpis"></div>
+  <h2 id="h-ovt">各部門專案概況</h2>
+  <p class="pj-note">每列是一個部門（營運管理部分專案組與系統組）。點部門名稱可進入該部門頁面。尚未登錄專案的部門也會列出，方便看出誰還沒開始填。</p>
+  <div class="pj-panel pj-twrap"><table id="ov-table"><thead><tr><th>部門</th><th>專案數</th><th>進行中</th><th>已完成</th><th>暫緩</th><th>完成率</th><th>高優先未完成</th><th>需決策</th><th>超過 15 天沒更新</th></tr></thead><tbody></tbody></table></div>
+  <h2 id="h-ovbar">各部門的專案進度</h2>
+  <p class="pj-note">每條代表一個部門的所有專案，依狀態分段。</p>
   <div class="pj-panel">
-    <div class="pj-legend"><span><i style="background:var(--color-ok)"></i>已完成</span><span><i data-draw="lg_on2" style="background:var(--color-fg-muted)"></i>進行中</span><span><i style="background:var(--color-warn)"></i>暫緩</span><span><i data-draw="lg_open" style="background:var(--color-fg-muted)"></i>新提出</span><span><i style="background:var(--color-bad);width:2px;height:10px"></i>今天</span></div>
-    <div class="pj-seg" role="group" aria-label="甘特圖顯示範圍"><button type="button" class="pj-b" data-gg="proj" data-gv="open" aria-pressed="true">未完成</button><button type="button" class="pj-b" data-gg="proj" data-gv="all" aria-pressed="false">全部</button><select class="dash-select" data-draw="gcat" aria-label="依分類篩選甘特圖" data-source="gantt"></select></div>
-    <div class="pj-axis" data-draw="axis" data-source="gantt"></div>
-    <div class="pj-gantt" data-draw="gantt" data-source="gantt">—</div>
+    <div class="pj-legend"><span><i style="background:var(--color-ok)"></i>已完成</span><span><i style="background:#0569e9"></i>進行中</span><span><i style="background:var(--color-warn)"></i>暫緩</span><span><i style="background:#d0d0d0"></i>新提出</span></div>
+    <div class="pj-bars" data-draw="ov_bars">—</div>
   </div>
-
-  <h2 id="h-owner">各負責人的專案進度</h2>
-  <p class="pj-note">每條代表一位負責人名下的專案，依狀態分段。</p>
-  <div class="pj-panel">
-    <div class="pj-legend"><span><i style="background:var(--color-ok)"></i>已完成</span><span><i data-draw="lg_on" style="background:var(--color-fg-muted)"></i>進行中</span><span><i style="background:var(--color-warn)"></i>暫緩</span><span><i data-draw="lg_open0" style="background:var(--color-fg-muted)"></i>新提出</span></div>
-    <div class="pj-bars" data-draw="owners" data-source="owners">—</div>
+  <h2 id="h-ovdec">需要決策的事項（全部門）</h2>
+  <p class="pj-note">各部門在自己分頁的「需決策」欄打勾、且尚未完成的專案，會集中列在這裡，依已等待天數排序。</p>
+  <div class="pj-panel pj-twrap"><table><thead><tr><th>部門</th><th>項目</th><th>負責人</th><th>卡關原因</th><th>最新進度</th><th>已等待（天）</th></tr></thead><tbody data-draw="ov_dec"></tbody></table><div class="pj-err" data-draw="ov_dec_e"></div></div>
+  <h2 id="h-ovhigh">優先級高的項目（全部門）</h2>
+  <div class="pj-panel pj-twrap"><table><thead><tr><th>部門</th><th>專案</th><th>負責人</th><th>狀態</th><th>最新進度</th></tr></thead><tbody data-draw="ov_high"></tbody></table><div class="pj-err" data-draw="ov_high_e"></div></div>
+  <h2 id="h-ovstale">超過 15 天沒更新（全部門）</h2>
+  <div class="pj-panel pj-twrap"><table><thead><tr><th>部門</th><th>項目</th><th>負責人</th><th>狀態</th><th>最新進度</th><th>距今（天）</th></tr></thead><tbody data-draw="ov_stale"></tbody></table><div class="pj-err" data-draw="ov_stale_e"></div></div>
   </div>
-
-  <h2 id="h-cat">各分類的專案數</h2>
-  <div class="pj-panel"><div class="pj-bars" data-draw="cats" data-source="categories">—</div></div>
-
-  </div>
+  <div id="dept-host"></div>
   <div data-tabpanel="req" hidden>
   <nav class="pj-nav" aria-label="段落導覽"><a href="#h-req">指標</a><a href="#h-dec_r">決策清單</a><a href="#h-reqopen">未結案需求</a><a href="#h-reqcat">分類</a><a href="#h-reqgantt">時程甘特圖</a></nav>
   <h2 id="h-req">系統需求追蹤</h2>
@@ -317,21 +275,6 @@ body:has(.pj-theme[aria-pressed="true"]),html:has(.pj-theme[aria-pressed="true"]
     <div class="pj-gantt" data-draw="gantt_d" data-source="dms_gantt">—</div>
   </div>
   </div>
-  <div data-tabpanel="crm" hidden class="pj-crm">
-  <h2 id="h-crm">客戶關係部：品質與客訴案件結案追蹤</h2>
-  <p class="pj-note">這個單位的資料來源還在建立中，目前沒有案件資料，所以這裡先不顯示任何數字。</p>
-  <div class="pj-panel">
-    <p><b>預計追蹤的重點</b></p>
-    <ul>
-      <li>案件從受理到結案的進度，以及目前未結案的件數</li>
-      <li>平均結案天數，與超過期限（例如 7 天）仍未結案的案件</li>
-      <li>依案件類型（品質、客訴、其他）、來源、負責人的結案狀況</li>
-      <li>時程甘特圖與分類篩選，版面與營運管理部相同</li>
-    </ul>
-    <p><b>建議的資料欄位</b>（在試算表新增「客訴追蹤」分頁後，就能接進來）</p>
-    <p>案件編號、受理日、來源、案件類型、車型或門市、內容摘要、負責人、狀態（Open／Pending／On going／Closed）、期限、最後更新日、結案日、處理結果</p>
-  </div>
-  </div>
   <details id="how"><summary>資料怎麼維護與更新</summary>
     <p>儀表板直接讀取「[營運管理部] 業務事項」試算表，改表格、重新整理儀表板就會更新，不需要另外維護第二份資料。</p>
     <ul>
@@ -359,10 +302,13 @@ const SRC={
   feedback:'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv&sheet=feedback',
   dms:'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv&sheet=dms'
 };
+const DEPT_KEYS=['projects','sys','crm','mkt','hr','fin'];
+DEPT_KEYS.forEach(k=>{SRC['dept_'+k]='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv&sheet=d_'+k;});
 const REFRESH_MS=5*60*1000; /* 每 5 分鐘自動重新讀取一次 */
 /* ======================================= */
 (function(){
  const DATA={};const STATE={proj_a:'loading',proj_b:'loading',req:'loading',req_b:'loading',fb:'loading',dms:'loading'};
+ DEPT_KEYS.forEach(k=>{STATE['dept_'+k]='loading';});
  const calcs={},draws={};
  function parseCSV(t){const rows=[];let r=[],f='',q=false;t=t.replace(/^\uFEFF/,'');
   for(let i=0;i<t.length;i++){const c=t[i];
@@ -380,12 +326,11 @@ const REFRESH_MS=5*60*1000; /* 每 5 分鐘自動重新讀取一次 */
  function resetCalcs(){Object.values(calcs).forEach(c=>{delete c._v;delete c._e;});}
  function redrawAll(){Object.keys(draws).forEach(n=>dash.draw(n));}
  async function load(){
-  const res=await Promise.allSettled([pull(SRC.projects),pull(SRC.requirements),pull(SRC.feedback),pull(SRC.dms)]);
+  const res=await Promise.allSettled([Promise.resolve([]),pull(SRC.requirements),pull(SRC.feedback),pull(SRC.dms),...DEPT_KEYS.map(k=>pull(SRC['dept_'+k]))]);
   const [p,r,f,dm]=res;
+  DEPT_KEYS.forEach((k,i)=>{const x=res[4+i];if(x.status==='fulfilled'){DATA['dept_'+k]=x.value;STATE['dept_'+k]='ok';}else if(!DATA['dept_'+k]){STATE['dept_'+k]='error';}});
   if(dm.status==='fulfilled'){DATA.dms=dm.value;STATE.dms='ok';}else if(!DATA.dms){STATE.dms='error';}
   if(f.status==='fulfilled'){DATA.fb=f.value;STATE.fb='ok';}else if(!DATA.fb){STATE.fb='error';}
-  if(p.status==='fulfilled'){DATA.proj_a=p.value;DATA.proj_b=p.value;STATE.proj_a=STATE.proj_b='ok';}
-  else if(!DATA.proj_a){STATE.proj_a=STATE.proj_b='error';}
   if(r.status==='fulfilled'){DATA.req=r.value;DATA.req_b=r.value;STATE.req=STATE.req_b='ok';}
   else if(!DATA.req){STATE.req=STATE.req_b='error';}
   resetCalcs();redrawAll();
@@ -422,48 +367,6 @@ const STATUS_ZH={'On going':'進行中','Pending':'暫緩','Open':'新提出','C
 const COLORS={'Completed':'var(--color-ok)','Pending':'var(--color-warn)','Open':'#d0d0d0'};
 const colOf=(s)=> s==='On going'?'#0569e9':COLORS[s];
 
-dash.calc('kpis',{inputs:['feed'],title:'專案與需求總覽指標',description:'由試算表資料計算各狀態的專案數、完成率與系統需求停留天數。',
- fn:(feed)=>{
-  const rows=(feed||[]);
-  const P=rows.filter(r=>r['類型']==='專案'),R=rows.filter(r=>r['類型']==='系統需求');
-  const n=(a,s)=>a.filter(r=>r['狀態']===s).length;
-  const parse=d3.utcParse('%Y-%m-%d'),today=new Date();
-  const openR=R.filter(r=>r['狀態']!=='Completed');
-  const oldest=d3.max(openR,r=>{const d=parse(r['提出日']);return d?Math.floor((today-d)/864e5):null;});
-  return [{total:P.length,ongoing:n(P,'On going'),done:n(P,'Completed'),pending:n(P,'Pending'),
-   done_rate:P.length?n(P,'Completed')/P.length:0,
-   high_open:P.filter(r=>r['優先級']==='High'&&r['狀態']!=='Completed').length,
-   unscheduled:P.filter(r=>r['狀態']!=='Completed'&&!r['到期日']).length,
-   req_total:R.length,req_open:openR.length,oldest_days:oldest||0,rows:rows.length,
-   decisions:rows.filter(r=>r['需決策']&&r['狀態']!=='Completed').length,
-   stale:rows.filter(r=>{const u=parse(r['最後更新日']);return r['狀態']!=='Completed'&&u&&Math.floor((today-u)/864e5)>15;}).length,
-   noupdate:rows.filter(r=>r['狀態']!=='Completed'&&!parse(r['最後更新日'])).length}];
- }});
-
-dash.calc('owners',{inputs:['feed'],title:'各負責人專案狀態',description:'專案依負責人與狀態計數。',
- fn:(feed)=>{
-  const P=((feed||[])).filter(r=>r['類型']==='專案');
-  return d3.groups(P,r=>r['負責人']||'未指定').map(([owner,a])=>({owner,done:a.filter(r=>r['狀態']==='Completed').length,ongoing:a.filter(r=>r['狀態']==='On going').length,pending:a.filter(r=>r['狀態']==='Pending').length,open:a.filter(r=>r['狀態']==='Open').length,total:a.length})).sort((x,y)=>y.total-x.total);
- }});
-
-dash.calc('categories',{inputs:['feed'],title:'各分類專案狀態',description:'專案依分類與狀態計數。',
- fn:(feed)=>{
-  const P=((feed||[])).filter(r=>r['類型']==='專案');
-  return d3.groups(P,r=>r['分類']||'未分類').map(([category,a])=>({category,done:a.filter(r=>r['狀態']==='Completed').length,ongoing:a.filter(r=>r['狀態']==='On going').length,pending:a.filter(r=>r['狀態']==='Pending').length,open:a.filter(r=>r['狀態']==='Open').length,total:a.length})).sort((x,y)=>y.total-x.total);
- }});
-
-dash.calc('gantt',{inputs:['feed'],title:'有日期的項目時程',description:'有提出日、開始日或到期日的項目；未結案者畫到今天，已完成者只標示起點。',
- fn:(feed)=>{
-  const rows=(feed||[]);
-  const parse=d3.utcParse('%Y-%m-%d'),fmt=d3.utcFormat('%Y-%m-%d'),today=new Date();
-  return rows.map(r=>{
-    const s=parse(r['開始日']||r['提出日']);if(!s)return null;
-    const e=parse(r['完成日'])||parse(r['到期日']);const done=r['狀態']==='Completed';
-    const end=e||(done?s:today);
-    return {name:r['名稱'],kind:r['類型'],owner:r['負責人'],status:r['狀態'],category:r['分類'],start:fmt(s),end:fmt(end),days:Math.max(0,Math.floor((end-s)/864e5))};
-  }).filter(Boolean).sort((a,b)=>a.start<b.start?-1:a.start>b.start?1:0);
- }});
-
 dash.calc('req_gantt',{inputs:['reqfeed'],title:'系統需求時程',description:'有開案日的需求；未結案畫到預計上線日（沒填畫到今天），已完成畫到完成日。',
  fn:(rows)=>{
   const parse=d3.utcParse('%Y-%m-%d'),fmt=d3.utcFormat('%Y-%m-%d'),today=new Date();
@@ -484,62 +387,6 @@ dash.calc('fb_gantt',{inputs:['fbfeed'],title:'回饋時程',description:'有回
     let e=done?parse(r.updated):null;const end=done?(e&&e>=s?e:s):today;
     return {name:(r.id?r.id+' ':'')+r.name,owner:r.owner,status:r.status,category:r.kind,start:fmt(s),end:fmt(end),days:Math.max(0,Math.floor((end-s)/864e5))};
   }).filter(Boolean).sort((a,b)=>a.start<b.start?-1:a.start>b.start?1:0);
- }});
-
-dash.calc('highopen',{inputs:['feed'],title:'高優先未完成專案',description:'優先級 High 且狀態不是 Completed 的專案。',
- fn:(feed)=>{
-  const ord={'On going':0,'Pending':1,'Open':2};
-  return ((feed||[])).filter(r=>r['類型']==='專案'&&r['優先級']==='High'&&r['狀態']!=='Completed')
-   .map(r=>({name:r['名稱'],owner:r['負責人'],category:r['分類'],status:r['狀態'],progress:r['最新進度']||'',updated:r['最後更新日']||''})).sort((a,b)=>(ord[a.status]??9)-(ord[b.status]??9));
- }});
-
-dash.calc('decisions',{inputs:['feed'],title:'需要決策的事項',description:'「需決策」欄有填（如 Y）且未完成的項目，依停留天數排序。',
- fn:(feed)=>{
-  const parse=d3.utcParse('%Y-%m-%d'),today=new Date();
-  return ((feed||[])).filter(r=>r['需決策']&&r['狀態']!=='Completed')
-   .map(r=>{const s=parse(r['最後更新日'])||parse(r['開始日'])||parse(r['提出日']);return {name:r['名稱'],owner:r['負責人'],reason:r['卡關原因']||'',progress:r['最新進度']||'',days:s?Math.floor((today-s)/864e5):-1};})
-   .sort((a,b)=>b.days-a.days);
- }});
-
-dash.calc('stale',{inputs:['feed'],title:'超過 15 天沒更新的項目',description:'最後更新日距今超過 15 天且未完成的項目，依天數由多到少。',
- fn:(feed)=>{
-  const parse=d3.utcParse('%Y-%m-%d'),today=new Date();
-  return ((feed||[])).filter(r=>r['狀態']!=='Completed').map(r=>{const u=parse(r['最後更新日']);return u?{name:r['名稱'],owner:r['負責人'],status:r['狀態'],progress:r['最新進度']||'',days:Math.floor((today-u)/864e5)}:null;})
-   .filter(x=>x&&x.days>15).sort((a,b)=>b.days-a.days);
- }});
-
-dash.loader('proj_a',{description:'Google Sheets 回傳二維陣列，第一列是欄名；這裡只把每列轉成以欄名為鍵的物件，不改任何值。',
- fn:({answer,items})=>{  let v=null;
-  const walk=(x,d)=>{if(v||d>5||x==null)return;
-    if(Array.isArray(x)&&(x.length===0||Array.isArray(x[0]))){v=x;return;}
-    if(Array.isArray(x)){x.forEach(y=>walk(y,d+1));return;}
-    if(typeof x==='object'){if(Array.isArray(x.values)){v=x.values;return;}Object.values(x).forEach(y=>walk(y,d+1));}};
-  walk(answer,0);(items||[]).forEach(i=>walk(i,0));
-  if(!v)throw new Error('Google Sheets 回應中找不到資料列');
-  const head=(v[0]||[]).map(h=>String(h).trim());
-  const data=v.slice(1).map(r=>{const o={};head.forEach((h,i)=>{if(h)o[h]=r[i]==null?'':String(r[i]);});return o;});
-  return {data,columns:head.filter(Boolean)};
-}});
-dash.loader('proj_b',{description:'Google Sheets 回傳二維陣列，第一列是欄名；這裡只把每列轉成以欄名為鍵的物件，不改任何值。',
- fn:({answer,items})=>{  let v=null;
-  const walk=(x,d)=>{if(v||d>5||x==null)return;
-    if(Array.isArray(x)&&(x.length===0||Array.isArray(x[0]))){v=x;return;}
-    if(Array.isArray(x)){x.forEach(y=>walk(y,d+1));return;}
-    if(typeof x==='object'){if(Array.isArray(x.values)){v=x.values;return;}Object.values(x).forEach(y=>walk(y,d+1));}};
-  walk(answer,0);(items||[]).forEach(i=>walk(i,0));
-  if(!v)throw new Error('Google Sheets 回應中找不到資料列');
-  const head=(v[0]||[]).map(h=>String(h).trim());
-  const data=v.slice(1).map(r=>{const o={};head.forEach((h,i)=>{if(h)o[h]=r[i]==null?'':String(r[i]);});return o;});
-  return {data,columns:head.filter(Boolean)};
-}});
-
-dash.calc('feed',{inputs:['proj_a','proj_b'],title:'專案清單（整併）',description:'把「Project & Task」分頁的 A–F 欄與 J 欄之後依列對齊成一份專案清單；日期統一成 YYYY-MM-DD。',
- fn:(pa,pb)=>{
-  const iso=(s)=>{const m=String(s||'').trim().match(/^(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})/);return m?m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0'):'';};
-  const out=[];
-  (pa||[]).forEach((a,i)=>{const b=(pb&&pb[i])||{};const name=(a['Task']||'').trim();if(!name)return;
-    out.push({'類型':'專案','名稱':name.split('\n')[0],'分類':a['Category']||'待分類','負責人':a['PIC']||'未指定','優先級':a['Priority']||'','狀態':a['Status']||'','提出日':'','開始日':iso(a['開始日'])||iso(b['開始日']),'到期日':iso(b['到期日']),'完成日':iso(b['完成日']),'最新進度':CLEAN(b['最新進度彙整']).join('\n'),'最後更新日':iso(b['Last Update Date']),'需決策':['TRUE','Y','YES','V','是','✓','✔'].includes(String(b['需決策']||'').trim().toUpperCase())?'Y':'','卡關原因':(b['卡關原因']||'').trim()});});
-  return out;
  }});
 
 dash.loader('req',{description:'Google Sheets 回傳二維陣列，第一列是欄名；這裡只把每列轉成以欄名為鍵的物件，不改任何值。',
@@ -688,37 +535,15 @@ function tipFor(box){
 const ok=(id)=>dash.data(id).status==='ok';
 const unskel=(el,id)=>{if(dash.data(id).status!=='loading')el.classList.remove('dash-skeleton');};
 const num=(name,id,field,fmt)=>dash.draw(name,(el)=>{const g=dash.data(id);unskel(el,id);if(g.status!=='ok'||!g.data[0]){el.textContent='—';return;}el.textContent=fmt?fmt(g.data[0][field]):String(g.data[0][field]);});
-num('k_total','kpis','total');num('k_ongoing','kpis','ongoing');num('k_done','kpis','done');num('k_high','kpis','high_open');num('k_req','kpis','pending');num('k_uns','kpis','unscheduled');num('k_dec','kpis','decisions');num('k_stale','kpis','stale');
-dash.draw('k_stale_d',(el)=>{const g=dash.data('kpis');el.textContent=(g.status==='ok'&&g.data[0])?(g.data[0].noupdate+' 項未填最後更新日'):'—';});
-dash.draw('k_done_d',(el)=>{const g=dash.data('kpis');el.textContent=(g.status==='ok'&&g.data[0])?'完成率 '+d3.format('.0%')(g.data[0].done_rate):'—';});
-dash.draw('lg_on',(el)=>{el.style.background='#0569e9';});
-dash.draw('lg_on2',(el)=>{el.style.background='#0569e9';});
-dash.draw('lg_open0',(el)=>{el.style.background=COLORS.Open;});
-dash.draw('lg_open',(el)=>{el.style.background=COLORS.Open;});
 for(const k of ['_r','_f']){dash.draw('lg_on2'+k,(el)=>{el.style.background='#0569e9';});dash.draw('lg_open'+k,(el)=>{el.style.background=COLORS.Open;});}
 
-dash.draw('lede',(el)=>{
-  const g=dash.data('kpis');
-  if(g.status!=='ok'||!g.data[0]){el.replaceChildren('—');return;}
-  const k=g.data[0];
-  const parts=[];const sp=(f,v)=>{const s=document.createElement('b');s.setAttribute('data-source','kpis');s.setAttribute('data-field',f);s.setAttribute('data-row','0');s.textContent=v;return s;};
-  el.replaceChildren('共 ',sp('total',k.total),' 個專案，',sp('ongoing',k.ongoing),' 個進行中、',sp('done',k.done),' 個已完成、',sp('pending',k.pending),' 個暫緩。');
-});
 
-dash.draw('banner',(el)=>{
-  const l=dash.data('proj_a');
-  const liveOk=l.status==='ok';
-  el.dataset.mode=liveOk?'live':'snapshot';
-  if(liveOk){el.textContent='即時資料：直接讀取「[營運管理部] 業務事項」試算表的 Project & Task 分頁。';}
-  else if(l.status==='loading'){el.textContent='正在讀取 Google 試算表…';}
-  else if(l.status==='connect'||l.status==='declined'){el.textContent='暫時讀不到資料，請稍後重新整理。';}
-  else{el.textContent='暫時讀不到「業務事項」試算表，請稍後重新整理；若持續發生，請聯絡管理者。';}
-});
 
 function stackedBars(el,id,key){
   const g=dash.data(id);
   if(g.status==='loading'){el.textContent='—';return;}
   if(g.status!=='ok'){el.replaceChildren(Object.assign(document.createElement('div'),{className:'pj-err',textContent:'這個圖表暫時無法載入。'}));return;}
+  if(!g.data.length){el.textContent='尚無資料';return;}
   el.style.position='relative';el.replaceChildren();
   const max=d3.max(g.data,d=>d.total)||1;const tip=tipFor(el);
   g.data.forEach(d=>{
@@ -735,10 +560,8 @@ function stackedBars(el,id,key){
   });
   el.appendChild(tip.el||document.createComment(''));
 }
-dash.draw('owners',(el)=>stackedBars(el,'owners','owner'));
-dash.draw('cats',(el)=>stackedBars(el,'categories','category'));
 
-var GF={proj:'',req:'',fb:'',dms:''};
+var GF={req:'',fb:'',dms:'',projects:'',sys:'',crm:'',mkt:'',hr:'',fin:''};
 function makeGantt(cfg){
   let GV='open';
   const ROWS=(g)=>g.data.filter(d=>(GV!=='open'||d.status!=='Completed')&&(!GF[cfg.gg]||d.category===GF[cfg.gg]));
@@ -787,7 +610,6 @@ function makeGantt(cfg){
     });
   });
 }
-makeGantt({gg:'proj',calc:'gantt',sel:'gcat',axis:'axis',gantt:'gantt',noun:'專案'});
 makeGantt({gg:'req',calc:'req_gantt',sel:'gcat_r',axis:'axis_r',gantt:'gantt_r',noun:'需求',extra:['reqt']});
 makeGantt({gg:'dms',calc:'dms_gantt',sel:'gcat_d',axis:'axis_d',gantt:'gantt_d',noun:'工單',extra:['dmst']});
 makeGantt({gg:'fb',calc:'fb_gantt',sel:'gcat_f',axis:'axis_f',gantt:'gantt_f',noun:'回饋',extra:['fbt','fbt_empty']});
@@ -803,10 +625,240 @@ function listTable(tb,id,cols,flt){
     tb.appendChild(tr);});
   return g.data.length;
 }
-dash.draw('dec',(tb)=>{listTable(tb,'decisions',['name','owner','reason','progress','days']);});
-dash.draw('stl',(tb)=>{listTable(tb,'stale',['name','owner','status','progress','days']);});
-dash.draw('dec_empty',(el)=>{const g=dash.data('decisions');el.textContent=(g.status==='ok'&&g.data.length===0)?'目前沒有標記需要決策的項目。（在 Project & Task 的「需決策」欄打勾，並寫上卡關原因，就會列在這裡。）':'';});
-dash.draw('stl_empty',(el)=>{const g=dash.data('stale');el.textContent=(g.status==='ok'&&g.data.length===0)?'目前沒有超過 15 天沒更新的項目。':'';});
+
+
+/* ===== 各部門「專案事項」頁面（同一份版面，依部門各產生一份） ===== */
+const DEPTS=[
+ {k:'projects',unit:'ops',tab:'專案組',sheet:'營運管理部-專案組',name:'營運管理部'},
+ {k:'sys',unit:'ops',tab:'系統組',sheet:'營運管理部-系統組',name:'營運管理部'},
+ {k:'crm',unit:'crm',tab:'',sheet:'客戶關係部',name:'客戶關係部'},
+ {k:'mkt',unit:'mkt',tab:'',sheet:'行銷部',name:'行銷部'},
+ {k:'hr',unit:'hr',tab:'',sheet:'人力資源部',name:'人力資源部'},
+ {k:'fin',unit:'fin',tab:'',sheet:'財務部',name:'財務部'}
+];
+function deptHTML(D){
+  const S='_'+D.k,n=(x)=>x+S,who=(D.tab?D.name+'・'+D.tab:D.name);
+  const card=(l,draw,src,field,d,extra)=>`<div class="pj-card"><div class="pj-l">${l}</div><span class="pj-v dash-skeleton" data-draw="${n(draw)}" data-source="${n('kpis')}" data-field="${field}" data-row="0">—</span><div class="pj-d"${extra||''}>${d}</div></div>`;
+  const dd=(draw,field)=>` data-draw="${n(draw)}" data-source="${n('kpis')}" data-field="${field}" data-row="0"`;
+  const legend=(a,b)=>`<div class="pj-legend"><span><i style="background:var(--color-ok)"></i>已完成</span><span><i data-draw="${n(a)}" style="background:var(--color-fg-muted)"></i>進行中</span><span><i style="background:var(--color-warn)"></i>暫緩</span><span><i data-draw="${n(b)}" style="background:var(--color-fg-muted)"></i>新提出</span><span><i style="background:var(--color-bad);width:2px;height:10px"></i>今天</span></div>`;
+  const legend2=(a,b)=>legend(a,b).replace('<span><i style="background:var(--color-bad);width:2px;height:10px"></i>今天</span>','');
+  const sec=(id)=>id+'-'+D.k;
+  return `<div data-tabpanel="${D.k}"${D.k==='projects'?'':' hidden'}>
+  <nav class="pj-nav" aria-label="段落導覽"><a href="#${sec('h-dec')}">決策清單</a><a href="#${sec('h-high')}">高優先</a><a href="#${sec('h-stale')}">久未更新</a><a href="#${sec('h-gantt')}">時程甘特圖</a><a href="#${sec('h-owner')}">負責人</a></nav>
+  <p class="pj-sub" data-draw="${n('lede')}" data-source="${n('kpis')}">—</p>
+  <div class="pj-banner" data-draw="${n('banner')}" data-source="${n('dept')}">—</div>
+  <div class="pj-kpis k8" id="kpis-${D.k}" data-source="${n('kpis')}">
+    ${card('專案總數','k_total','','total','累計登錄的專案')}
+    ${card('進行中','k_ongoing','','ongoing','狀態 On going')}
+    <div class="pj-card"><div class="pj-l">已完成</div><span class="pj-v dash-skeleton" data-draw="${n('k_done')}" data-source="${n('kpis')}" data-field="done" data-row="0">—</span><div class="pj-d"${dd('k_done_d','done_rate')}>—</div></div>
+    ${card('高優先未完成','k_high','','high_open','優先級 High 且未完成')}
+    ${card('暫緩','k_req','','pending','狀態 Pending')}
+    ${card('需要決策','k_dec','','decisions','已標記「需決策」且未完成')}
+    <div class="pj-card"><div class="pj-l">超過 15 天沒更新</div><span class="pj-v dash-skeleton" data-draw="${n('k_stale')}" data-source="${n('kpis')}" data-field="stale" data-row="0">—</span><div class="pj-d"${dd('k_stale_d','noupdate')}>—</div></div>
+    ${card('尚未排程','k_uns','','unscheduled','未完成專案尚未填到期日')}
+  </div>
+
+  <h2 id="${sec('h-dec')}">需要決策的事項</h2>
+  <p class="pj-note">在「${D.sheet}」分頁的「需決策」欄打勾的專案會列在這裡，天數是距最後更新日（沒有就用開始日）。</p>
+  <div class="pj-panel pj-twrap">
+    <table data-source="${n('decisions')}" data-row-key="name">
+      <thead><tr><th data-field="name">項目</th><th data-field="owner">負責人</th><th data-field="reason">卡關原因</th><th data-field="progress">最新進度</th><th data-field="days">已等待（天）</th></tr></thead>
+      <tbody data-draw="${n('dec')}"></tbody>
+    </table>
+    <div class="pj-err" data-draw="${n('dec_empty')}"></div>
+  </div>
+
+  <h2 id="${sec('h-high')}">優先級高的項目</h2>
+  <p class="pj-note">優先級（Priority）是 High、且尚未完成的專案。</p>
+  <div class="pj-panel pj-twrap">
+    <table data-source="${n('highopen')}" data-row-key="name">
+      <thead><tr><th data-field="name">專案</th><th data-field="owner">負責人</th><th data-field="category">分類</th><th data-field="status">狀態</th><th data-field="progress">最新進度</th><th data-field="updated">最後更新日</th></tr></thead>
+      <tbody data-draw="${n('high')}"></tbody>
+    </table>
+    <div class="pj-err" data-draw="${n('high_empty')}"></div>
+  </div>
+
+  <h2 id="${sec('h-stale')}">超過 15 天沒更新</h2>
+  <div class="pj-panel pj-twrap">
+    <table data-source="${n('stale')}" data-row-key="name">
+      <thead><tr><th data-field="name">項目</th><th data-field="owner">負責人</th><th data-field="status">狀態</th><th data-field="progress">最新進度</th><th data-field="days">距今（天）</th></tr></thead>
+      <tbody data-draw="${n('stl')}"></tbody>
+    </table>
+    <div class="pj-err" data-draw="${n('stl_empty')}"></div>
+  </div>
+
+  <h2 id="${sec('h-gantt')}">時程甘特圖</h2>
+  <p class="pj-note">有開始日的專案才會出現。未完成的從開始日畫到到期日，沒填到期日就畫到今天，看已經進行多久；已完成的畫到完成日，沒填則只標示起點。預設只看未完成。</p>
+  <div class="pj-panel">
+    ${legend('lg_on2','lg_open')}
+    <div class="pj-seg" role="group" aria-label="甘特圖顯示範圍"><button type="button" class="pj-b" data-gg="${D.k}" data-gv="open" aria-pressed="true">未完成</button><button type="button" class="pj-b" data-gg="${D.k}" data-gv="all" aria-pressed="false">全部</button><select class="dash-select" data-draw="${n('gcat')}" aria-label="依分類篩選甘特圖" data-source="${n('gantt')}"></select></div>
+    <div class="pj-axis" data-draw="${n('axis')}" data-source="${n('gantt')}"></div>
+    <div class="pj-gantt" data-draw="${n('gantt')}" data-source="${n('gantt')}">—</div>
+  </div>
+
+  <h2 id="${sec('h-owner')}">各負責人的專案進度</h2>
+  <p class="pj-note">每條代表一位負責人名下的專案，依狀態分段。</p>
+  <div class="pj-panel">
+    ${legend2('lg_on','lg_open0')}
+    <div class="pj-bars" data-draw="${n('owners')}" data-source="${n('owners')}">—</div>
+  </div>
+
+  <h2 id="${sec('h-cat')}">各分類的專案數</h2>
+  <div class="pj-panel"><div class="pj-bars" data-draw="${n('cats')}" data-source="${n('categories')}">—</div></div>
+  </div>`;
+}
+document.getElementById('dept-host').innerHTML=DEPTS.map(deptHTML).join('\n');
+
+function buildDept(D){
+  const K=D.k,S='_'+K,F='feed'+S,n=(x)=>x+S;
+  const parse=d3.utcParse('%Y-%m-%d'),fmt=d3.utcFormat('%Y-%m-%d');
+  dash.calc(n('feed'),{inputs:[n('dept')],title:D.name+(D.tab?'・'+D.tab:'')+'專案清單',description:'把「'+D.sheet+'」分頁的 A–F 欄與 J 欄之後依列對齊成一份專案清單；日期統一成 YYYY-MM-DD。',
+   fn:(rows)=>{
+    const iso=(x)=>{const m=String(x||'').trim().match(/^(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})/);return m?m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0'):'';};
+    const out=[];
+    (rows||[]).forEach((a)=>{const name=(a['Task']||'').trim();if(!name)return;
+      out.push({'名稱':name.split('\n')[0],'分類':a['Category']||'待分類','負責人':a['PIC']||'未指定','優先級':a['Priority']||'','狀態':a['Status']||'','開始日':iso(a['開始日']),'到期日':iso(a['到期日']),'完成日':iso(a['完成日']),'最新進度':CLEAN(a['最新進度彙整']).join('\n'),'最後更新日':iso(a['Last Update Date']),'需決策':['TRUE','Y','YES','V','是','✓','✔'].includes(String(a['需決策']||'').trim().toUpperCase())?'Y':'','卡關原因':(a['卡關原因']||'').trim()});});
+    return out;
+   }});
+  dash.calc(n('kpis'),{inputs:[F],title:'專案指標',description:'各狀態的專案數、完成率、高優先未完成、需決策與久未更新。',
+   fn:(P)=>{
+    P=P||[];const c=(st)=>P.filter(r=>r['狀態']===st).length,today=new Date();
+    return [{total:P.length,ongoing:c('On going'),done:c('Completed'),pending:c('Pending'),done_rate:P.length?c('Completed')/P.length:0,
+     high_open:P.filter(r=>r['優先級']==='High'&&r['狀態']!=='Completed').length,
+     unscheduled:P.filter(r=>r['狀態']!=='Completed'&&!r['到期日']).length,
+     decisions:P.filter(r=>r['需決策']&&r['狀態']!=='Completed').length,
+     stale:P.filter(r=>{const u=parse(r['最後更新日']);return r['狀態']!=='Completed'&&u&&Math.floor((today-u)/864e5)>15;}).length,
+     noupdate:P.filter(r=>r['狀態']!=='Completed'&&!parse(r['最後更新日'])).length}];
+   }});
+  const grp=(P,key,dflt)=>d3.groups(P||[],r=>r[key]||dflt).map(([k,a])=>({[key==='負責人'?'owner':'category']:k,done:a.filter(r=>r['狀態']==='Completed').length,ongoing:a.filter(r=>r['狀態']==='On going').length,pending:a.filter(r=>r['狀態']==='Pending').length,open:a.filter(r=>r['狀態']==='Open').length,total:a.length})).sort((x,y)=>y.total-x.total);
+  dash.calc(n('owners'),{inputs:[F],title:'各負責人專案狀態',description:'專案依負責人與狀態計數。',fn:(P)=>grp(P,'負責人','未指定')});
+  dash.calc(n('categories'),{inputs:[F],title:'各分類專案狀態',description:'專案依分類與狀態計數。',fn:(P)=>grp(P,'分類','未分類')});
+  dash.calc(n('gantt'),{inputs:[F],title:'有日期的專案時程',description:'有開始日的專案；未結案者畫到到期日或今天，已完成者畫到完成日。',
+   fn:(P)=>{const today=new Date();
+    return (P||[]).map(r=>{const s=parse(r['開始日']);if(!s)return null;
+      const e=parse(r['完成日'])||parse(r['到期日']);const done=r['狀態']==='Completed';const end=e||(done?s:today);
+      return {name:r['名稱'],owner:r['負責人'],status:r['狀態'],category:r['分類'],start:fmt(s),end:fmt(end),days:Math.max(0,Math.floor((end-s)/864e5))};
+    }).filter(Boolean).sort((a,b)=>a.start<b.start?-1:a.start>b.start?1:0);}});
+  dash.calc(n('highopen'),{inputs:[F],title:'高優先未完成專案',description:'優先級 High 且狀態不是 Completed 的專案。',
+   fn:(P)=>{const ord={'On going':0,'Pending':1,'Open':2};
+    return (P||[]).filter(r=>r['優先級']==='High'&&r['狀態']!=='Completed')
+     .map(r=>({name:r['名稱'],owner:r['負責人'],category:r['分類'],status:r['狀態'],progress:r['最新進度']||'',updated:r['最後更新日']||''})).sort((a,b)=>(ord[a.status]??9)-(ord[b.status]??9));}});
+  dash.calc(n('decisions'),{inputs:[F],title:'需要決策的事項',description:'「需決策」欄有填且未完成的項目，依停留天數排序。',
+   fn:(P)=>{const today=new Date();
+    return (P||[]).filter(r=>r['需決策']&&r['狀態']!=='Completed')
+     .map(r=>{const s=parse(r['最後更新日'])||parse(r['開始日']);return {name:r['名稱'],owner:r['負責人'],reason:r['卡關原因']||'',progress:r['最新進度']||'',days:s?Math.floor((today-s)/864e5):-1};})
+     .sort((a,b)=>b.days-a.days);}});
+  dash.calc(n('stale'),{inputs:[F],title:'超過 15 天沒更新的項目',description:'最後更新日距今超過 15 天且未完成的項目，依天數由多到少。',
+   fn:(P)=>{const today=new Date();
+    return (P||[]).filter(r=>r['狀態']!=='Completed').map(r=>{const u=parse(r['最後更新日']);return u?{name:r['名稱'],owner:r['負責人'],status:r['狀態'],progress:r['最新進度']||'',days:Math.floor((today-u)/864e5)}:null;})
+     .filter(x=>x&&x.days>15).sort((a,b)=>b.days-a.days);}});
+
+  [['k_total','total'],['k_ongoing','ongoing'],['k_done','done'],['k_high','high_open'],['k_req','pending'],['k_uns','unscheduled'],['k_dec','decisions'],['k_stale','stale']].forEach(([d,f])=>num(n(d),n('kpis'),f));
+  dash.draw(n('k_stale_d'),(el)=>{const g=dash.data(n('kpis'));el.textContent=(g.status==='ok'&&g.data[0])?(g.data[0].noupdate+' 項未填最後更新日'):'—';});
+  dash.draw(n('k_done_d'),(el)=>{const g=dash.data(n('kpis'));el.textContent=(g.status==='ok'&&g.data[0])?'完成率 '+d3.format('.0%')(g.data[0].done_rate):'—';});
+  ['lg_on','lg_on2'].forEach(x=>dash.draw(n(x),(el)=>{el.style.background='#0569e9';}));
+  ['lg_open0','lg_open'].forEach(x=>dash.draw(n(x),(el)=>{el.style.background=COLORS.Open;}));
+  dash.draw(n('lede'),(el)=>{
+    const g=dash.data(n('kpis'));
+    if(g.status!=='ok'||!g.data[0]){el.replaceChildren('—');return;}
+    const k=g.data[0];
+    if(!k.total){el.replaceChildren('目前還沒有登錄專案。各部門在「'+D.sheet+'」分頁填入專案後，這裡會自動出現。');return;}
+    const sp=(f,v)=>{const b=document.createElement('b');b.setAttribute('data-source',n('kpis'));b.setAttribute('data-field',f);b.setAttribute('data-row','0');b.textContent=v;return b;};
+    el.replaceChildren('共 ',sp('total',k.total),' 個專案，',sp('ongoing',k.ongoing),' 個進行中、',sp('done',k.done),' 個已完成、',sp('pending',k.pending),' 個暫緩。');
+  });
+  dash.draw(n('banner'),(el)=>{
+    const l=dash.data(n('dept'));
+    el.dataset.mode=l.status==='ok'?'live':'snapshot';
+    if(l.status==='ok')el.textContent='即時資料：直接讀取「各部門專案事項清單」試算表的「'+D.sheet+'」分頁。';
+    else if(l.status==='loading')el.textContent='正在讀取 Google 試算表…';
+    else el.textContent='暫時讀不到「'+D.sheet+'」分頁，請稍後重新整理；若持續發生，請聯絡管理者。';
+  });
+  dash.draw(n('owners'),(el)=>stackedBars(el,n('owners'),'owner'));
+  dash.draw(n('cats'),(el)=>stackedBars(el,n('categories'),'category'));
+  dash.draw(n('dec'),(tb)=>{listTable(tb,n('decisions'),['name','owner','reason','progress','days']);});
+  dash.draw(n('stl'),(tb)=>{listTable(tb,n('stale'),['name','owner','status','progress','days']);});
+  dash.draw(n('dec_empty'),(el)=>{const g=dash.data(n('decisions'));el.textContent=(g.status==='ok'&&g.data.length===0)?'目前沒有標記需要決策的項目。（在「'+D.sheet+'」的「需決策」欄打勾，並寫上卡關原因，就會列在這裡。）':'';});
+  dash.draw(n('stl_empty'),(el)=>{const g=dash.data(n('stale'));el.textContent=(g.status==='ok'&&g.data.length===0)?'目前沒有超過 15 天沒更新的項目。':'';});
+  dash.draw(n('high_empty'),(el)=>{const g=dash.data(n('highopen'));el.textContent=(g.status==='ok'&&g.data.length===0)?'目前沒有優先級 High 的未完成專案。':'';});
+  dash.draw(n('high'),(tb)=>{
+    const g=dash.data(n('highopen'));tb.replaceChildren();
+    if(g.status!=='ok')return;
+    g.data.forEach(d=>{
+      const tr=document.createElement('tr');tr.dataset.key=encodeURIComponent(d.name);
+      [d.name,d.owner,d.category].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td);});
+      const td=document.createElement('td');const p=document.createElement('span');p.className='pj-pill';p.textContent=STATUS_ZH[d.status]||d.status;p.style.borderColor=colOf(d.status);td.appendChild(p);tr.appendChild(td);
+      [d.progress||'（未填）',d.updated||'（未填）'].forEach((v,i)=>{const c=document.createElement('td');c.textContent=v;c.className=i===1?'pj-nw':'pj-prog';tr.appendChild(c);});
+      tb.appendChild(tr);
+    });
+  });
+  makeGantt({gg:K,calc:n('gantt'),sel:n('gcat'),axis:n('axis'),gantt:n('gantt'),noun:'專案'});
+}
+DEPTS.forEach(buildDept);
+
+/* ===== 總覽：跨部門彙整 ===== */
+const DNAME=(D)=>D.tab?D.name+'・'+D.tab:D.name;
+function ovRows(){
+  const out=[];let st={ok:0,loading:0,error:0};
+  DEPTS.forEach(D=>{
+    const f=dash.data('feed_'+D.k);st[f.status==='ok'?'ok':f.status==='loading'?'loading':'error']++;
+    if(f.status!=='ok')return;
+    const k=dash.data('kpis_'+D.k).data[0]||{};
+    out.push({D,label:DNAME(D),k,feed:f.data});
+  });
+  return {rows:out,st};
+}
+function ovLists(R){
+  const L={dec:[],high:[],stale:[]};
+  R.rows.forEach(r=>{
+    dash.data('decisions_'+r.D.k).data.forEach(d=>L.dec.push({dept:r.label,...d}));
+    dash.data('highopen_'+r.D.k).data.forEach(d=>L.high.push({dept:r.label,...d}));
+    dash.data('stale_'+r.D.k).data.forEach(d=>L.stale.push({dept:r.label,...d}));
+  });
+  L.dec.sort((a,b)=>b.days-a.days);L.stale.sort((a,b)=>b.days-a.days);
+  return L;
+}
+function ovFill(tb,arr,cols,empty,emptyEl){
+  tb.replaceChildren();
+  arr.forEach(d=>{const tr=document.createElement('tr');
+    cols.forEach(c=>{const td=document.createElement('td');const v=d[c];
+      if(c==='status'){const p=document.createElement('span');p.className='pj-pill';p.textContent=STATUS_ZH[v]||v;p.style.borderColor=colOf(v);td.appendChild(p);}
+      else{td.textContent=(c==='days'&&v<0)?'—':(v===''||v==null?'（未填）':v);if(c==='progress')td.className='pj-prog';if(c==='dept')td.className='pj-nw';}
+      tr.appendChild(td);});
+    tb.appendChild(tr);});
+  const e=document.querySelector('[data-draw="'+emptyEl+'"]');if(e)e.textContent=arr.length?'':empty;
+}
+function ovRender(){
+  const R=ovRows(),host=document.getElementById('ov-kpis');
+  if(!host)return;
+  const sum=(f)=>d3.sum(R.rows,r=>r.k[f]||0);
+  const total=sum('total'),done=sum('done');
+  const cards=[['專案總數',total,'全部門累計登錄'],['進行中',sum('ongoing'),'狀態 On going'],['已完成',done,'完成率 '+d3.format('.0%')(total?done/total:0)],['高優先未完成',sum('high_open'),'優先級 High 且未完成'],['暫緩',sum('pending'),'狀態 Pending'],['需要決策',sum('decisions'),'已標記「需決策」且未完成'],['超過 15 天沒更新',sum('stale'),sum('noupdate')+' 項未填最後更新日'],['已有登錄專案的部門',R.rows.filter(r=>r.k.total>0).length+' / '+DEPTS.length,'尚未開始填寫的部門見下表']];
+  host.replaceChildren();
+  cards.forEach(([l,v,d])=>{const c=document.createElement('div');c.className='pj-card';
+    const a=document.createElement('div');a.className='pj-l';a.textContent=l;
+    const b=document.createElement('span');b.className='pj-v';b.textContent=R.st.loading&&!R.rows.length?'—':v;
+    const e=document.createElement('div');e.className='pj-d';e.textContent=d;c.append(a,b,e);host.appendChild(c);});
+  const lede=document.getElementById('ov-lede');
+  if(R.st.loading&&!R.rows.length)lede.textContent='—';
+  else{const active=R.rows.filter(r=>r.k.total>0);
+    lede.textContent='共 '+active.length+' 個部門登錄了專案，合計 '+total+' 個專案，'+sum('ongoing')+' 個進行中、'+done+' 個已完成、'+sum('pending')+' 個暫緩；'+sum('decisions')+' 項需要決策。';}
+  const bn=document.getElementById('ov-banner');
+  bn.dataset.mode=R.st.error?'snapshot':'live';
+  bn.textContent=R.st.loading&&!R.rows.length?'正在讀取 Google 試算表…':(R.st.error?'有 '+R.st.error+' 個部門分頁暫時讀不到，以下為其餘部門的資料；請稍後重新整理。':'即時資料：直接讀取「各部門專案事項清單」試算表的各部門分頁。');
+  const tb=document.querySelector('#ov-table tbody');tb.replaceChildren();
+  R.rows.forEach(r=>{const tr=document.createElement('tr'),k=r.k;
+    const td0=document.createElement('td');const a=document.createElement('a');a.href='#'+r.D.k;a.textContent=r.label;a.addEventListener('click',ev=>{ev.preventDefault();location.hash=r.D.k;});td0.appendChild(a);tr.appendChild(td0);
+    [k.total,k.ongoing,k.done,k.pending,k.total?d3.format('.0%')(k.done_rate):'—',k.high_open,k.decisions,k.stale].forEach(v=>{const td=document.createElement('td');td.textContent=(v==null?0:v);tr.appendChild(td);});
+    if(!k.total){tr.style.opacity='.6';}
+    tb.appendChild(tr);});
+  const L=ovLists(R);
+  ovFill(document.querySelector('[data-draw="ov_dec"]'),L.dec,['dept','name','owner','reason','progress','days'],'目前各部門都沒有標記需要決策的項目。','ov_dec_e');
+  ovFill(document.querySelector('[data-draw="ov_high"]'),L.high,['dept','name','owner','status','progress'],'目前沒有優先級 High 的未完成專案。','ov_high_e');
+  ovFill(document.querySelector('[data-draw="ov_stale"]'),L.stale,['dept','name','owner','status','progress','days'],'目前沒有超過 15 天沒更新的項目。','ov_stale_e');
+}
+dash.calc('ov_depts',{inputs:[],title:'各部門專案狀態',description:'各部門專案依狀態計數。',fn:()=>ovRows().rows.map(r=>({dept:r.label,done:r.k.done||0,ongoing:r.k.ongoing||0,pending:r.k.pending||0,open:(r.feed||[]).filter(x=>x['狀態']==='Open').length,total:r.k.total||0})).sort((a,b)=>b.total-a.total)});
+dash.draw('ov_bars',(el)=>{ovRender();const g=ovRows().rows;if(!g.length){el.textContent='—';return;}stackedBars(el,'ov_depts','dept');});
+
 
 num('r_total','req_kpis','total');num('r_open','req_kpis','open');num('r_done','req_kpis','done');num('r_old','req_kpis','oldest');num('r_nou','req_kpis','noupdate');
 dash.draw('lg_on3',(el)=>{el.style.background='#0569e9';});
@@ -814,17 +866,6 @@ dash.draw('lg_open2',(el)=>{el.style.background=COLORS.Open;});
 dash.draw('reqt',(tb)=>{listTable(tb,'req_open',['name','category','owner','status','days','progress'],d=>!GF.req||d.category===GF.req);});
 dash.draw('reqt_empty',(el)=>{const g=dash.data('req_open');el.textContent=(g.status==='ok'&&g.data.length===0)?'目前沒有未結案的系統需求。':'';});
 dash.draw('reqcats',(el)=>stackedBars(el,'req_cats','category'));
-dash.draw('high',(tb)=>{
-  const g=dash.data('highopen');tb.replaceChildren();
-  if(g.status!=='ok')return;
-  g.data.forEach(d=>{
-    const tr=document.createElement('tr');tr.dataset.key=encodeURIComponent(d.name);
-    [d.name,d.owner,d.category].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td);});
-    const td=document.createElement('td');const p=document.createElement('span');p.className='pj-pill';p.textContent=STATUS_ZH[d.status]||d.status;p.style.borderColor=colOf(d.status);td.appendChild(p);tr.appendChild(td);
-    [d.progress||'（未填）',d.updated||'（未填）'].forEach((v,i)=>{const c=document.createElement('td');c.textContent=v;c.className=i===1?'pj-nw':'pj-prog';tr.appendChild(c);});
-    tb.appendChild(tr);
-  });
-});
 
 dash.draw('themebtn',(el)=>{
   const apply=(dark)=>{el.setAttribute('aria-pressed',dark?'true':'false');el.textContent=dark?'☀ 淺色':'☾ 深色';};
@@ -853,27 +894,30 @@ dash.draw('dec_r',(tb)=>{listTable(tb,'req_dec',['name','owner','reason','progre
 dash.draw('dec_empty_r',(el)=>{const g=dash.data('req_dec');el.textContent=(g.status==='ok'&&g.data.length===0)?'目前沒有標記需要決策的需求。（在「系統需求清單」的「需決策」欄填 Y，並寫上卡關原因，就會列在這裡。）':'';});
 dash.draw('dec_f',(tb)=>{listTable(tb,'fb_dec',['name','owner','reason','progress','days']);});
 dash.draw('dec_empty_f',(el)=>{const g=dash.data('fb_dec');el.textContent=(g.status==='ok'&&g.data.length===0)?'目前沒有標記需要決策的回饋。（在「回饋追蹤」的「需決策」欄打勾，並寫上卡關原因，就會列在這裡。）':'';});
-/* 單位與三大區塊切換 */
+/* 部門與區塊切換 */
 (function(){
-  const names=['projects','req','feedback','dms','crm'];
+  const names=['all','projects','sys','req','feedback','dms','crm','mkt','hr','fin'];
+  const unitOf=(t)=>t==='all'?'all':['projects','sys','req','feedback','dms'].includes(t)?'ops':t;
   const btns=[...document.querySelectorAll('.pj-tabs button')];
   const units=[...document.querySelectorAll('[data-unit]')];
   const h1=document.getElementById('title');
+  const UNIT_NAME={all:'',ops:'營運管理部',crm:'客戶關係部',mkt:'行銷部',hr:'人力資源部',fin:'財務部'};
   let lastOps='projects';
   function show(t,push){
-    if(!names.includes(t))t='projects';
-    const crm=t==='crm';if(!crm)lastOps=t;
+    if(!names.includes(t))t='all';
+    const u=unitOf(t);if(u==='ops')lastOps=t;
     btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t?'true':'false'));
-    units.forEach(u=>u.setAttribute('aria-pressed',(u.dataset.unit==='crm')===crm?'true':'false'));
-    document.querySelector('.pj-tabs').hidden=crm;
-    if(h1)h1.textContent=crm?'貳輪嶼客戶關係部儀表板':'貳輪嶼專案管理儀表板';
+    units.forEach(x=>x.setAttribute('aria-pressed',x.dataset.unit===u?'true':'false'));
+    document.querySelector('.pj-tabs').hidden=u!=='ops';if(u==='all')ovRender();
+    if(h1)h1.textContent=u==='all'?'貳輪嶼各部門專案總覽':'貳輪嶼'+UNIT_NAME[u]+'專案儀表板';
     document.querySelectorAll('[data-tabpanel]').forEach(p=>{p.hidden=p.dataset.tabpanel!==t;});
     try{sessionStorage.setItem('pj-tab',t);}catch(e){}
     if(push){try{history.replaceState(null,'','#'+t);}catch(e){}}
-    ['axis','gantt','axis_r','gantt_r','axis_f','gantt_f','axis_d','gantt_d'].forEach(n=>dash.draw(n));
+    const redraw=['axis','gantt'].flatMap(x=>DEPTS.map(d=>x+'_'+d.k)).concat(['axis_r','gantt_r','axis_f','gantt_f','axis_d','gantt_d']);
+    redraw.forEach(n=>dash.draw(n));
   }
   btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.t,true)));
-  units.forEach(u=>u.addEventListener('click',()=>show(u.dataset.unit==='crm'?'crm':lastOps,true)));
+  units.forEach(x=>x.addEventListener('click',()=>show(x.dataset.unit==='ops'?lastOps:x.dataset.unit,true)));
   window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(names.includes(h))show(h,false);});
   let st='';try{st=sessionStorage.getItem('pj-tab')||'';}catch(e){}
   const h0=location.hash.slice(1);show(names.includes(h0)?h0:st,false);
