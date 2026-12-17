@@ -125,7 +125,7 @@ body:has(.pj-theme[aria-pressed="true"]),html:has(.pj-theme[aria-pressed="true"]
 </style></head><body>
 
 <div class="pj">
-  <header class="pj-hero"><div class="pj-brand"><div class="pj-mark">貳</div><div><div class="pj-bn">貳輪嶼</div><div class="pj-bs">MOTOR ISLAND</div></div></div><div class="pj-right"><div class="pj-units" role="group" aria-label="單位"><button type="button" class="pj-tag" data-unit="all" aria-pressed="true">總覽</button><button type="button" class="pj-tag" data-unit="ops" aria-pressed="false">營運管理部</button><button type="button" class="pj-tag" data-unit="crm" aria-pressed="false">客戶關係部</button><button type="button" class="pj-tag" data-unit="mkt" aria-pressed="false">行銷部</button><button type="button" class="pj-tag" data-unit="hr" aria-pressed="false">人力資源部</button><button type="button" class="pj-tag" data-unit="fin" aria-pressed="false">財務部</button></div><button type="button" class="pj-theme" data-draw="themebtn" aria-pressed="false" aria-label="切換深色或淺色模式"></button></div></header>
+  <header class="pj-hero"><div class="pj-brand"><div class="pj-mark">貳</div><div><div class="pj-bn">貳輪嶼</div><div class="pj-bs">MOTOR ISLAND</div></div></div><div class="pj-right"><div class="pj-units" role="group" aria-label="單位"><button type="button" class="pj-tag" data-unit="all" aria-pressed="true">總覽</button><button type="button" class="pj-tag" data-unit="ops" aria-pressed="false">營運管理部</button><button type="button" class="pj-tag" data-unit="crm" aria-pressed="false">客戶關係部</button><button type="button" class="pj-tag" data-unit="mkt" aria-pressed="false">行銷部</button><button type="button" class="pj-tag" data-unit="hr" aria-pressed="false">人力資源部</button><button type="button" class="pj-tag" data-unit="fin" aria-pressed="false">財務部</button><button type="button" class="pj-tag" data-unit="area" aria-pressed="false">區經理</button></div><button type="button" class="pj-theme" data-draw="themebtn" aria-pressed="false" aria-label="切換深色或淺色模式"></button></div></header>
   <h1 id="title">貳輪嶼專案管理儀表板</h1>
   <div class="pj-tabs" role="group" aria-label="營運管理部的區塊"><button type="button" data-t="projects" aria-pressed="true">專案組</button><button type="button" data-t="sys" aria-pressed="false">系統組</button><button type="button" data-t="req" aria-pressed="false">系統需求</button><button type="button" data-t="feedback" aria-pressed="false">回饋追蹤</button><button type="button" data-t="dms" aria-pressed="false">DMS 工單</button></div>
   <div data-tabpanel="all">
@@ -302,7 +302,7 @@ const SRC={
   feedback:'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv&sheet=feedback',
   dms:'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv&sheet=dms'
 };
-const DEPT_KEYS=['projects','sys','crm','mkt','hr','fin'];
+const DEPT_KEYS=['projects','sys','crm','mkt','hr','fin','area'];
 DEPT_KEYS.forEach(k=>{SRC['dept_'+k]='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv&sheet=d_'+k;});
 const REFRESH_MS=5*60*1000; /* 每 5 分鐘自動重新讀取一次 */
 /* ======================================= */
@@ -561,7 +561,7 @@ function stackedBars(el,id,key){
   el.appendChild(tip.el||document.createComment(''));
 }
 
-var GF={req:'',fb:'',dms:'',projects:'',sys:'',crm:'',mkt:'',hr:'',fin:''};
+var GF={req:'',fb:'',dms:'',projects:'',sys:'',crm:'',mkt:'',hr:'',fin:'',area:''};
 function makeGantt(cfg){
   let GV='open';
   const ROWS=(g)=>g.data.filter(d=>(GV!=='open'||d.status!=='Completed')&&(!GF[cfg.gg]||d.category===GF[cfg.gg]));
@@ -634,7 +634,8 @@ const DEPTS=[
  {k:'crm',unit:'crm',tab:'',sheet:'客戶關係部',name:'客戶關係部'},
  {k:'mkt',unit:'mkt',tab:'',sheet:'行銷部',name:'行銷部'},
  {k:'hr',unit:'hr',tab:'',sheet:'人力資源部',name:'人力資源部'},
- {k:'fin',unit:'fin',tab:'',sheet:'財務部',name:'財務部'}
+ {k:'fin',unit:'fin',tab:'',sheet:'財務部',name:'財務部'},
+ {k:'area',unit:'area',tab:'',sheet:'區經理',name:'區經理'}
 ];
 function deptHTML(D){
   const S='_'+D.k,n=(x)=>x+S,who=(D.tab?D.name+'・'+D.tab:D.name);
@@ -896,12 +897,12 @@ dash.draw('dec_f',(tb)=>{listTable(tb,'fb_dec',['name','owner','reason','progres
 dash.draw('dec_empty_f',(el)=>{const g=dash.data('fb_dec');el.textContent=(g.status==='ok'&&g.data.length===0)?'目前沒有標記需要決策的回饋。（在「回饋追蹤」的「需決策」欄打勾，並寫上卡關原因，就會列在這裡。）':'';});
 /* 部門與區塊切換 */
 (function(){
-  const names=['all','projects','sys','req','feedback','dms','crm','mkt','hr','fin'];
+  const names=['all','projects','sys','req','feedback','dms','crm','mkt','hr','fin','area'];
   const unitOf=(t)=>t==='all'?'all':['projects','sys','req','feedback','dms'].includes(t)?'ops':t;
   const btns=[...document.querySelectorAll('.pj-tabs button')];
   const units=[...document.querySelectorAll('[data-unit]')];
   const h1=document.getElementById('title');
-  const UNIT_NAME={all:'',ops:'營運管理部',crm:'客戶關係部',mkt:'行銷部',hr:'人力資源部',fin:'財務部'};
+  const UNIT_NAME={all:'',ops:'營運管理部',crm:'客戶關係部',mkt:'行銷部',hr:'人力資源部',fin:'財務部',area:'區經理'};
   let lastOps='projects';
   function show(t,push){
     if(!names.includes(t))t='all';
