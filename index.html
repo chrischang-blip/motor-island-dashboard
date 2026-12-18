@@ -49,6 +49,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);padding:24px max(
 .pj-axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .pj-axis span.pj-axh{transform:none;font-weight:700;color:var(--color-fg)}
 .pj-grow .pj-cat{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--color-fg-muted)}
+.pj-ym{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 2px;font-size:14px}.pj-ym b{font-weight:700}.pj-ym .pj-ymn{color:var(--color-fg-muted);font-size:13px}
 .pj-seg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:var(--cds-gap-sm)}
 .pj-b{font:inherit;font-size:var(--cds-font-size-caption);color:var(--color-fg);background:transparent;border:1px solid var(--color-border-line);border-radius:14px;padding:2px 12px;cursor:pointer}
 .pj-b[aria-pressed="true"]{background:var(--color-fg);color:var(--color-bg)}
@@ -153,6 +154,7 @@ body:has(.pj-theme[aria-pressed="true"]),html:has(.pj-theme[aria-pressed="true"]
   <div id="dept-host"></div>
   <div data-tabpanel="req" hidden>
   <nav class="pj-nav" aria-label="段落導覽"><a href="#h-req">指標</a><a href="#h-dec_r">決策清單</a><a href="#h-reqopen">未結案需求</a><a href="#h-reqcat">分類</a><a href="#h-reqgantt">時程甘特圖</a></nav>
+  <div class="pj-ym" data-ymbar="req" data-draw="ym_req"><b>篩選</b><select class="dash-select" data-ymsel="req" data-ymf="y" aria-label="年份"></select><select class="dash-select" data-ymsel="req" data-ymf="m" aria-label="月份"></select><span class="pj-ymn" data-ymnote="req">依開案日篩選，套用於本頁所有區塊</span></div>
   <h2 id="h-req">系統需求追蹤</h2>
   <p class="pj-note">來自「系統需求清單」分頁；等待天數從提出日算到今天。</p>
   <div class="pj-kpis" id="req-kpis" data-source="req_kpis">
@@ -197,6 +199,7 @@ body:has(.pj-theme[aria-pressed="true"]),html:has(.pj-theme[aria-pressed="true"]
   </div>
   <div data-tabpanel="feedback" hidden>
   <nav class="pj-nav" aria-label="段落導覽"><a href="#h-fb">指標</a><a href="#h-dec_f">決策清單</a><a href="#h-fbopen">未結案回饋</a><a href="#h-fbgantt">時程甘特圖</a><a href="#h-fbsrc">來源與分類</a></nav>
+  <div class="pj-ym" data-ymbar="fb" data-draw="ym_fb"><b>篩選</b><select class="dash-select" data-ymsel="fb" data-ymf="y" aria-label="年份"></select><select class="dash-select" data-ymsel="fb" data-ymf="m" aria-label="月份"></select><span class="pj-ymn" data-ymnote="fb">依回饋時間篩選，套用於本頁所有區塊</span></div>
   <h2 id="h-fb">回饋追蹤</h2>
   <p class="pj-note">來自「回饋追蹤」分頁（門市與使用者提出的回饋）；已等待天數從回饋時間算到今天。回饋人員姓名、附件與備註欄不會顯示。</p>
   <div class="pj-kpis" id="fb-kpis" data-source="fb_kpis">
@@ -244,6 +247,7 @@ body:has(.pj-theme[aria-pressed="true"]),html:has(.pj-theme[aria-pressed="true"]
   </div>
   <div data-tabpanel="dms" hidden>
   <nav class="pj-nav" aria-label="段落導覽"><a href="#h-dms">指標</a><a href="#h-dmsopen">未結案工單</a><a href="#h-dmsgantt">時程甘特圖</a><a href="#h-dmskind">分類與門市</a></nav>
+  <div class="pj-ym" data-ymbar="dms" data-draw="ym_dms"><b>篩選</b><select class="dash-select" data-ymsel="dms" data-ymf="y" aria-label="年份"></select><select class="dash-select" data-ymsel="dms" data-ymf="m" aria-label="月份"></select><span class="pj-ymn" data-ymnote="dms">依建立日篩選，套用於本頁所有區塊</span></div>
   <h2 id="h-dms">DMS 系統問題處理工單</h2>
   <p class="pj-note">來自「DMS 系統問題處理工單表單」，門市通報 DMS 系統的問題與處理結果；已等待天數從建立日算到今天。申請人姓名與客戶個資不會顯示，工單內容中的姓名、身分證、電話與發票號碼已遮蔽。</p>
   <div class="pj-kpis" id="dms-kpis" data-source="dms_kpis">
@@ -351,7 +355,7 @@ const REFRESH_MS=5*60*1000; /* 每 5 分鐘自動重新讀取一次 */
     if(typeof fn==='function'){draws[name]=fn;return;}
     document.querySelectorAll('[data-draw="'+name+'"]').forEach(el=>draws[name]&&draws[name](el));
   },
-  params(){return {};},setParams(){},resetParams(){},onData(){},refresh(){load();}
+  params(){return {};},setParams(){},resetParams(){},onData(){},refresh(){load();},recalc(){resetCalcs();redrawAll();}
  };
  window.addEventListener('DOMContentLoaded',()=>{
    Object.keys(draws).forEach(n=>dash.draw(n));
@@ -414,6 +418,12 @@ dash.loader('req_b',{description:'Google Sheets 回傳二維陣列，第一列�
   return {data,columns:head.filter(Boolean)};
 }});
 
+const YM={req:{y:'',m:''},fb:{y:'',m:''},dms:{y:'',m:''}},YM_YEARS={req:[],fb:[],dms:[]};
+function ymApply(k,out,field){
+  YM_YEARS[k]=[...new Set(out.map(r=>(r[field]||'').slice(0,4)).filter(Boolean))].sort().reverse();
+  const f=YM[k];if(!f.y&&!f.m)return out;
+  return out.filter(r=>{const d=r[field]||'';if(!d)return false;if(f.y&&d.slice(0,4)!==f.y)return false;if(f.m&&d.slice(5,7)!==f.m)return false;return true;});
+}
 dash.calc('reqfeed',{inputs:['req','req_b'],title:'系統需求（整併清單）',description:'把「系統需求清單」的 A–H 欄（含需求簡述、開案日、Update）與 J 欄起欄位（最後更新日、預計上線日、完成日、需決策、卡關原因）依列對齊；日期統一成 YYYY-MM-DD。',
  fn:(ra,rb)=>{
   const iso=(s)=>{const m=String(s||'').trim().match(/^(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})/);return m?m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0'):'';};
@@ -423,7 +433,7 @@ dash.calc('reqfeed',{inputs:['req','req_b'],title:'系統需求（整併清單�
     out.push({name:l.length>44?l.slice(0,44)+'…':l,category:a['Category']||'未分類',owner:a['PIC']||'未指定',priority:a['Risk or Priority']||'',status:a['Status']||'',raised:iso(a['開案日']),updated:iso(b['最後更新日']),due:iso(b['預計上線日']),done:iso(b['完成日']),
       decision:['TRUE','Y','YES','V','是','✓','✔'].includes(String(b['需決策']||'').trim().toUpperCase())?'Y':'',
       reason:(b['卡關原因']||'').trim(),progress:LATEST(a['Update'])});});
-  return out;
+  return ymApply('req',out,'raised');
  }});
 
 dash.calc('req_kpis',{inputs:['reqfeed'],title:'系統需求指標',description:'系統需求的總數、未結案數、已完成數與最久等待天數。',
@@ -463,7 +473,7 @@ dash.calc('fbfeed',{inputs:['fb'],title:'回饋清單（整併）',description:'
       decision:['TRUE','Y','YES','V','是','✓','✔'].includes(String(r['需決策']||'').trim().toUpperCase())?'Y':'',reason:(r['卡關原因']||'').trim(),
       reply:rep,days:d?Math.max(0,Math.floor((today-d)/864e5)):-1});
   });
-  return out;
+  return ymApply('fb',out,'raised');
  }});
 dash.calc('fb_kpis',{inputs:['fbfeed'],title:'回饋指標',description:'回饋總數、未結案、已結案、超過 30 天未結、尚無 HQ 回覆、最久等待天數。',
  fn:(rows)=>{const R=rows||[],open=R.filter(r=>r.status!=='Completed');
@@ -489,7 +499,7 @@ dash.calc('dmsfeed',{inputs:['dms'],title:'DMS 工單清單',description:'「DMS
     out.push({id,name:first.length>56?first.slice(0,56)+'…':first,store:(r['回饋門市']||'').trim()||'未填',kind:(r['回饋項目']||'').trim()||'未分類',status:st,raised,updated:FB_ISO(r['最後更新日']),
       reply:LATEST(r['HQ 回覆']),days:d?Math.max(0,Math.floor((today-d)/864e5)):-1});
   });
-  return out;
+  return ymApply('dms',out,'raised');
  }});
 dash.calc('dms_kpis',{inputs:['dmsfeed'],title:'DMS 工單指標',description:'工單總數、未結案、已結案、超過 30 天未結、尚無處理進度、最久等待天數。',
  fn:(rows)=>{const R=rows||[],open=R.filter(r=>r.status!=='Completed');
@@ -895,6 +905,27 @@ dash.draw('dec_r',(tb)=>{listTable(tb,'req_dec',['name','owner','reason','progre
 dash.draw('dec_empty_r',(el)=>{const g=dash.data('req_dec');el.textContent=(g.status==='ok'&&g.data.length===0)?'目前沒有標記需要決策的需求。（在「系統需求清單」的「需決策」欄填 Y，並寫上卡關原因，就會列在這裡。）':'';});
 dash.draw('dec_f',(tb)=>{listTable(tb,'fb_dec',['name','owner','reason','progress','days']);});
 dash.draw('dec_empty_f',(el)=>{const g=dash.data('fb_dec');el.textContent=(g.status==='ok'&&g.data.length===0)?'目前沒有標記需要決策的回饋。（在「回饋追蹤」的「需決策」欄打勾，並寫上卡關原因，就會列在這裡。）':'';});
+/* 年份／月份篩選（系統需求、回饋追蹤、DMS 工單） */
+['req','fb','dms'].forEach(k=>{
+  const feed={req:'reqfeed',fb:'fbfeed',dms:'dmsfeed'}[k];
+  dash.draw('ym_'+k,()=>{
+    dash.data(feed);
+    document.querySelectorAll('[data-ymsel="'+k+'"]').forEach(sel=>{
+      const f=sel.dataset.ymf;sel.replaceChildren();
+      const add=(v,t)=>{const o=document.createElement('option');o.value=v;o.textContent=t;sel.appendChild(o);};
+      if(f==='y'){add('','全部年份');const ys=YM_YEARS[k].slice();if(YM[k].y&&!ys.includes(YM[k].y))ys.push(YM[k].y);ys.forEach(y=>add(y,y+' 年'));}
+      else{add('','全部月份');for(let i=1;i<=12;i++)add(String(i).padStart(2,'0'),i+' 月');}
+      sel.value=YM[k][f];
+    });
+    const n=document.querySelector('[data-ymnote="'+k+'"]');
+    if(n){const a=YM[k];const base={req:'開案日',fb:'回饋時間',dms:'建立日'}[k];n.textContent=(a.y||a.m)?'目前只顯示'+base+'在 '+(a.y?a.y+' 年 ':'')+(a.m?(+a.m)+' 月 ':'')+' 的項目，套用於本頁所有區塊；沒有'+base+'的項目不會顯示':'依'+base+'篩選，套用於本頁所有區塊';}
+  });
+});
+document.addEventListener('change',(e)=>{
+  const sel=e.target.closest&&e.target.closest('[data-ymsel]');if(!sel)return;
+  YM[sel.dataset.ymsel][sel.dataset.ymf]=sel.value;
+  dash.recalc();
+});
 /* 部門與區塊切換 */
 (function(){
   const names=['all','projects','sys','req','feedback','dms','crm','mkt','hr','fin','area'];
